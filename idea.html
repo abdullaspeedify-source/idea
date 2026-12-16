@@ -1,0 +1,2792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self' https:; base-uri 'none'; form-action 'none'">
+<title>Idea Flow</title>
+<script>try{var t=localStorage.getItem("ideaflow.theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+/* =========================================================================================
+   THEMES — every colour in the app comes from these variables. Add a theme by copying a block,
+   changing the values, and adding one line to THEMES in the script.
+   ========================================================================================= */
+:root{
+  --font:"Segoe UI","Frutiger","Trebuchet MS",system-ui,-apple-system,sans-serif;
+  --ink:#0b3a55; --ink-soft:#44708a;
+  --bg1:#68cdfc; --bg2:#8ee4e2; --bg3:#bdf3c6; --rad1:#e2fcff; --rad2:#d3f9df; --bgo:1;
+  --w:255,255,255; --ga:.74; --gb:.3;                 /* glass fill colour + opacities */
+  --rim:rgba(255,255,255,.88); --shine:rgba(255,255,255,.95); --cap:rgba(255,255,255,.7);
+  --sh:20,90,140; --tint:120,210,255; --glow:120,225,255;
+  --accent:#2f9bff; --accent-rgb:47,155,255; --flow:#fff; --eglow:rgba(255,255,255,.8);
+  --p1:#9be6ff; --p2:#37b0ff; --p3:#1f8ef0; --p4:#5acaff; --ptext:#fff; --pshadow:rgba(0,60,120,.45);
+  --btn-tint:190,236,255; --dot:rgba(255,255,255,.9); --scrim:rgba(120,205,245,.28);
+  --bub:255,255,255; --bubglow:120,225,255; --opt:#fff;
+  --okc:#0b7a53; --viewc:#1b5fa8; --warnc:#9a6200; --errc:#b3263a;
+  --nr:28px; --cr:34px; --pr:999px; --tr:30px;         /* node / card / pill / toolbar corner radius */
+  --idea:#2f9bff; --prog:#ffb21e; --done:#22c58b; --star:#ffc531; --danger:#ff5a6e;
+  --shadow:0 12px 32px rgba(var(--sh),.22),0 2px 6px rgba(var(--sh),.14);
+  color-scheme:light;
+}
+:root[data-theme="midnight"]{
+  color-scheme:dark;
+  --ink:#e8ebf2; --ink-soft:#9aa3b4;
+  --bg1:#07080b; --bg2:#12141a; --bg3:#1c1f27; --rad1:#2b2f3a; --rad2:#20232b; --bgo:.18;
+  --w:46,50,62; --ga:.66; --gb:.42;
+  --rim:rgba(255,255,255,.15); --shine:rgba(255,255,255,.14); --cap:rgba(255,255,255,.09);
+  --sh:0,0,0; --tint:120,130,150; --glow:150,160,180;
+  --accent:#aebbd0; --accent-rgb:174,187,208; --flow:#e6ecf7; --eglow:rgba(174,187,208,.16);
+  --p1:#737b8c; --p2:#505766; --p3:#3a404c; --p4:#555c6c; --ptext:#fff; --pshadow:rgba(0,0,0,.6);
+  --btn-tint:90,98,114; --dot:rgba(255,255,255,.09); --scrim:rgba(4,5,8,.6);
+  --bub:255,255,255; --bubglow:150,160,180; --opt:#1a1d24;
+  --okc:#62e8b3; --viewc:#9bbcff; --warnc:#ffc766; --errc:#ff8a9a;
+}
+:root[data-theme="nostalgia"]{
+  --font:Georgia,"Palatino Linotype","Book Antiqua",serif;
+  --ink:#4a3020; --ink-soft:#8a6848;
+  --bg1:#f3dfb4; --bg2:#e9c48f; --bg3:#d9a276; --rad1:#fff3d6; --rad2:#f6cf9a;
+  --w:255,247,228; --ga:.8; --gb:.45;
+  --rim:rgba(255,250,236,.95); --shine:rgba(255,252,240,.95); --cap:rgba(255,250,235,.65);
+  --sh:110,60,20; --tint:244,180,100; --glow:255,190,110;
+  --accent:#d9622b; --accent-rgb:217,98,43; --flow:#fff6e0; --eglow:rgba(255,246,224,.85);
+  --p1:#ffc27a; --p2:#f08a3c; --p3:#d9622b; --p4:#f29a52; --ptext:#fff; --pshadow:rgba(110,40,0,.5);
+  --btn-tint:244,206,150; --dot:rgba(120,70,30,.22); --scrim:rgba(150,90,40,.32);
+  --bub:255,244,214; --bubglow:255,190,110; --opt:#fff6e0;
+  --nr:14px; --cr:16px; --tr:18px; --pr:12px;
+  --idea:#2f86b8; --done:#4a9a5a;
+}
+:root[data-theme="synthwave"]{
+  color-scheme:dark;
+  --ink:#fdeaff; --ink-soft:#c8a4ef;
+  --bg1:#12032b; --bg2:#2a0a52; --bg3:#4a0f6e; --rad1:#5b1b9a; --rad2:#0b3a6e;
+  --w:52,20,92; --ga:.62; --gb:.34;
+  --rim:rgba(255,110,230,.55); --shine:rgba(255,170,250,.32); --cap:rgba(255,160,250,.16);
+  --sh:255,0,200; --tint:255,60,200; --glow:255,80,220;
+  --accent:#22e6ff; --accent-rgb:34,230,255; --flow:#fff; --eglow:rgba(34,230,255,.22);
+  --p1:#ff7be8; --p2:#ff3fd0; --p3:#8a2cff; --p4:#c34bff; --ptext:#fff; --pshadow:rgba(60,0,90,.6);
+  --btn-tint:150,60,220; --dot:rgba(255,100,230,.2); --scrim:rgba(18,3,43,.62);
+  --bub:255,150,240; --bubglow:255,60,220; --opt:#2a0a52;
+  --okc:#5dffc0; --viewc:#6cf0ff; --warnc:#ffd36a; --errc:#ff7a9c;
+  --nr:20px; --cr:24px; --tr:24px;
+}
+:root[data-theme="terminal"]{
+  color-scheme:dark;
+  --font:ui-monospace,"SF Mono",Menlo,Consolas,"Courier New",monospace;
+  --ink:#baffd0; --ink-soft:#6fcf8f;
+  --bg1:#010503; --bg2:#03100a; --bg3:#041a0e; --rad1:#07301a; --rad2:#052614;
+  --w:6,28,14; --ga:.8; --gb:.58;
+  --rim:rgba(49,255,122,.5); --shine:rgba(49,255,122,.18); --cap:rgba(49,255,122,.07);
+  --sh:0,255,100; --tint:30,200,90; --glow:49,255,122;
+  --accent:#31ff7a; --accent-rgb:49,255,122; --flow:#caffdc; --eglow:rgba(49,255,122,.2);
+  --p1:#2cff7a; --p2:#17c75a; --p3:#0c8a3c; --p4:#14b552; --ptext:#00200c; --pshadow:rgba(0,0,0,0);
+  --btn-tint:20,120,60; --dot:rgba(49,255,122,.15); --scrim:rgba(0,10,4,.66);
+  --bub:49,255,122; --bubglow:49,255,122; --opt:#03100a; --bgo:.5;
+  --okc:#31ff7a; --viewc:#7dffb0; --warnc:#ffe066; --errc:#ff6b6b;
+  --nr:6px; --cr:8px; --pr:6px; --tr:10px;
+}
+:root[data-theme="sakura"]{
+  --ink:#5a2440; --ink-soft:#a0627f;
+  --bg1:#ffd9e8; --bg2:#ffc4dc; --bg3:#e7d1ff; --rad1:#fff0f6; --rad2:#f1e0ff;
+  --sh:180,60,110; --tint:255,150,200; --glow:255,160,200;
+  --accent:#ff5c9a; --accent-rgb:255,92,154; --eglow:rgba(255,255,255,.8);
+  --p1:#ffb3d1; --p2:#ff6aa6; --p3:#f0388a; --p4:#ff86b8; --pshadow:rgba(140,0,70,.45);
+  --btn-tint:255,205,225; --scrim:rgba(255,170,210,.3); --bubglow:255,170,210;
+  --okc:#0f7a58; --viewc:#7a4ac8;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+html{font-family:var(--font);color:var(--ink)}
+body{
+  background:
+    radial-gradient(1100px 650px at 12% -8%,var(--rad1) 0%,transparent 60%),
+    radial-gradient(900px 600px at 105% 8%,var(--rad2) 0%,transparent 55%),
+    linear-gradient(160deg,var(--bg1) 0%,var(--bg2) 46%,var(--bg3) 100%);
+  background-attachment:fixed;
+}
+button,input,select,textarea{font:inherit;color:inherit}
+select option{background:var(--opt);color:var(--ink)}
+[hidden]{display:none!important}
+
+/* ---------- backdrop bubbles ---------- */
+#bg{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+#bg .bubble{opacity:var(--bgo)}
+.bubble{
+  position:absolute;bottom:-200px;border-radius:50%;
+  background:radial-gradient(circle at 30% 26%,rgba(var(--bub),.95),rgba(var(--bub),.28) 26%,rgba(var(--bub),.06) 62%,rgba(var(--bub),.4) 100%);
+  border:1px solid rgba(var(--bub),.65);
+  box-shadow:inset 0 0 22px rgba(var(--bub),.55),0 0 34px rgba(var(--bubglow),.35);
+  animation:rise linear infinite;
+}
+@keyframes rise{
+  from{transform:translate3d(0,0,0) scale(.85)}
+  to{transform:translate3d(var(--dx),-125vh,0) scale(1.1)}
+}
+/* theme decorations */
+:root[data-theme="nostalgia"] #bg::after{
+  content:"";position:absolute;inset:0;opacity:.35;mix-blend-mode:multiply;
+  background:
+    radial-gradient(ellipse at center,transparent 55%,rgba(110,60,20,.35) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+}
+:root[data-theme="synthwave"] #bg::before{
+  content:"";position:absolute;left:-30%;right:-30%;bottom:-6%;height:46%;
+  background:
+    repeating-linear-gradient(90deg,rgba(255,90,230,.5) 0 1px,transparent 1px 64px),
+    repeating-linear-gradient(0deg,rgba(255,90,230,.5) 0 1px,transparent 1px 38px);
+  transform:perspective(320px) rotateX(60deg);transform-origin:bottom;
+  -webkit-mask-image:linear-gradient(transparent,#000 75%);mask-image:linear-gradient(transparent,#000 75%);
+}
+:root[data-theme="synthwave"] #bg::after{
+  content:"";position:absolute;left:50%;bottom:24%;width:min(46vw,420px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;
+  background:linear-gradient(180deg,#ffe66d 0%,#ff5fb0 55%,#a23bff 100%);opacity:.5;filter:blur(1px);
+  -webkit-mask-image:repeating-linear-gradient(180deg,#000 0 14px,transparent 14px 18px);mask-image:repeating-linear-gradient(180deg,#000 0 14px,transparent 14px 18px);
+}
+:root[data-theme="terminal"] body::after{
+  content:"";position:fixed;inset:0;z-index:1000;pointer-events:none;opacity:.45;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 1px,transparent 1px 3px);
+}
+
+/* ---------- glass ---------- */
+.glass{
+  background:linear-gradient(160deg,rgba(var(--w),var(--ga)),rgba(var(--w),var(--gb)));
+  border:1.5px solid var(--rim);
+  -webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);
+  box-shadow:var(--shadow),inset 0 1px 0 var(--shine),inset 0 -10px 24px rgba(var(--tint),.2);
+}
+
+/* ---------- toolbar ---------- */
+.toolbar{
+  position:fixed;z-index:20;top:12px;left:12px;right:12px;
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;
+  padding:8px 12px;border-radius:var(--tr);
+}
+.brand{display:flex;align-items:center;gap:8px;font-size:17px}
+.logo{
+  width:28px;height:28px;border-radius:50%;flex:none;display:inline-block;
+  background:radial-gradient(circle at 32% 28%,#fff 0 12%,var(--p1) 30%,var(--p2) 70%,var(--p3));
+  box-shadow:0 0 14px rgba(var(--accent-rgb),.8),inset 0 -3px 6px rgba(0,0,0,.25);
+}
+.logo.big{width:46px;height:46px}
+.pname{
+  width:clamp(110px,17vw,240px);min-width:0;border:1px solid transparent;border-radius:var(--pr);padding:6px 12px;outline:0;
+  background:transparent;font-weight:800;font-size:16px;text-overflow:ellipsis;transition:background .15s,border-color .15s;
+}
+.pname::placeholder{color:var(--ink-soft);font-weight:600;opacity:.8}
+.pname:not([readonly]):hover{background:rgba(var(--w),.35)}
+.pname:focus{background:rgba(var(--w),.7);border-color:rgba(var(--accent-rgb),.5)}
+.pname[readonly]{cursor:default}
+.tb-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.spacer{flex:1}
+.pillbtn{
+  appearance:none;-webkit-appearance:none;cursor:pointer;
+  border:1px solid var(--rim);border-radius:var(--pr);padding:7px 14px;font-weight:600;font-size:14px;
+  background:linear-gradient(180deg,rgba(var(--w),.95),rgba(var(--w),.4) 50%,rgba(var(--btn-tint),.45) 51%,rgba(var(--w),.7));
+  box-shadow:0 4px 12px rgba(var(--sh),.18),inset 0 1px 0 var(--shine);
+  transition:transform .15s,box-shadow .2s,filter .2s;white-space:nowrap;
+}
+.pillbtn:hover{transform:translateY(-1px) scale(1.03);box-shadow:0 6px 18px rgba(var(--sh),.3),0 0 16px rgba(var(--glow),.65),inset 0 1px 0 var(--shine)}
+.pillbtn:active{transform:scale(.97)}
+.pillbtn.primary,.pillbtn.on{
+  color:var(--ptext);text-shadow:0 1px 1px var(--pshadow);
+  background:linear-gradient(180deg,var(--p1),var(--p2) 50%,var(--p3) 51%,var(--p4));
+}
+.pillbtn.danger{color:var(--errc)}
+.pillbtn.armed,.mini.armed{background:linear-gradient(180deg,#ff9aa8,#ff5a6e);color:#fff;border-color:#fff}
+.pillbtn:focus-visible,.mini:focus-visible,.pill:focus-visible,.seg:focus-visible,.themeopt:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:2px solid var(--accent);outline-offset:1px
+}
+select.pillbtn{padding-right:12px}
+.zoomlbl{min-width:46px;text-align:center;font-weight:700;font-size:13px;color:var(--ink-soft)}
+.badge{
+  border-radius:var(--pr);padding:6px 12px;font-size:13px;font-weight:700;border:1px solid var(--rim);
+  background:linear-gradient(180deg,rgba(var(--w),.9),rgba(var(--w),.45));box-shadow:inset 0 1px 0 var(--shine),0 2px 8px rgba(var(--sh),.15);
+}
+.badge.mode-edit{color:var(--okc);box-shadow:inset 0 1px 0 var(--shine),0 0 14px rgba(34,197,139,.5)}
+.badge.mode-view{color:var(--viewc);box-shadow:inset 0 1px 0 var(--shine),0 0 14px rgba(var(--accent-rgb),.5)}
+.badge.save-error{color:var(--errc)}
+.badge.save-dirty,.badge.save-saving{color:var(--warnc)}
+body.preview .tb-group,body.preview #saveBadge{opacity:.45;pointer-events:none}
+body.preview .pname{pointer-events:none}
+
+/* theme menu */
+.thememenu{
+  position:fixed;z-index:30;top:72px;right:12px;padding:10px;border-radius:calc(var(--cr) * .7);
+  display:grid;grid-template-columns:repeat(2,minmax(128px,1fr));gap:6px;
+  transition:opacity .2s,transform .2s;
+}
+.thememenu[hidden]{display:none!important}
+.themeopt{
+  appearance:none;display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:var(--pr);cursor:pointer;
+  border:1.5px solid transparent;background:transparent;font-weight:700;font-size:13px;text-align:left;transition:background .15s,transform .15s;
+}
+.themeopt:hover{background:rgba(var(--w),.55);transform:scale(1.03)}
+.themeopt[aria-pressed="true"]{border-color:var(--accent);background:rgba(var(--w),.5)}
+.swatch{width:24px;height:24px;border-radius:50%;border:2px solid #fff;flex:none;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+
+#zoomBar{position:fixed;z-index:15;right:14px;bottom:14px;padding:6px 10px;border-radius:var(--pr)}
+/* comments */
+#pins{position:absolute;left:0;top:0;width:0;height:0;z-index:99999}
+.pin{position:absolute;padding-bottom:7px;transform:translate(-50%,-100%) scale(calc(1 / var(--k,1)));transform-origin:50% 100%;pointer-events:none}
+.pin>*{pointer-events:auto}
+.pin.open{z-index:2}
+.pin-bub{
+  position:relative;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;padding:0;cursor:pointer;
+  border:2px solid #fff;color:#fff;font-weight:800;font-size:13px;
+  background:radial-gradient(circle at 35% 28%,hsl(var(--ph,200) 90% 72%),hsl(var(--ph,200) 80% 52%));
+  box-shadow:0 3px 10px rgba(0,0,0,.28),0 0 14px hsl(var(--ph,200) 100% 60%/.55);transition:transform .15s;
+}
+.pin-bub::after{content:"";position:absolute;left:50%;bottom:-7px;width:10px;height:10px;margin-left:-5px;transform:rotate(45deg);background:hsl(var(--ph,200) 80% 52%);border-right:2px solid #fff;border-bottom:2px solid #fff;z-index:-1}
+.pin-bub:hover{transform:scale(1.12)}
+.pin.ghost .pin-bub{--ph:210;opacity:.9;animation:ring 1.2s ease-out infinite}
+.pin.pulse .pin-bub{animation:ring 1s ease-out 2}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),.75)}100%{box-shadow:0 0 0 24px rgba(var(--accent-rgb),0)}}
+.pcard{position:absolute;left:50%;bottom:calc(100% + 4px);transform:translateX(-50%);width:250px;padding:12px 14px;border-radius:18px;display:none;cursor:default;text-align:left;font-size:14px}
+.pin.open .pcard{display:block}
+.pin.below .pcard{bottom:auto;top:calc(100% + 14px)}
+.pc-head{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin-bottom:6px}
+.pc-head span{color:var(--ink-soft);font-size:12px}
+.pc-body{white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:8px;max-height:160px;overflow:auto}
+.pc-acts,.ci-acts{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+.pc-acts .pillbtn,.ci-acts .pillbtn{padding:3px 10px;font-size:12px}
+#cpanel{position:fixed;z-index:22;right:12px;top:calc(var(--tbh,54px) + 20px);max-height:calc(100vh - var(--tbh,54px) - 96px);width:min(350px,calc(100vw - 24px));display:flex;flex-direction:column;padding:14px;border-radius:calc(var(--cr) * .7)}
+.cp-head{display:flex;align-items:center;gap:8px;font-size:16px;margin-bottom:10px}
+.x-small{appearance:none;border:0;border-radius:50%;width:26px;height:26px;cursor:pointer;background:rgba(var(--w),.8);font-weight:700}
+.cp-tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.cp-tools .pillbtn{padding:5px 12px;font-size:13px}
+.cp-list{flex:1 1 auto;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:2px}
+.citem{padding:10px 12px;border-radius:16px;cursor:pointer;background:rgba(var(--w),.5);border:1px solid var(--rim);transition:transform .15s,background .15s,opacity .15s}
+.citem:hover,.citem:focus-visible{background:rgba(var(--w),.85);transform:translateY(-1px);outline:0}
+.citem.hid{opacity:.5}
+.ci-top{display:flex;align-items:center;gap:8px;font-size:13px}
+.ci-time{margin-left:auto;color:var(--ink-soft);font-size:12px}
+.ci-av{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:800;background:hsl(var(--ph) 80% 55%);border:2px solid #fff;flex:none}
+.ci-where{font-size:12px;color:var(--ink-soft);margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ci-body{margin-top:6px;font-size:14px;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ci-acts{margin-top:8px}
+.cp-empty{color:var(--ink-soft);font-size:13px;line-height:1.5;margin:8px 4px}
+.cbadge{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--danger);color:#fff;font-size:11px;font-weight:800;margin-left:6px}
+#composer{position:fixed;z-index:25;width:min(300px,calc(100vw - 16px));padding:12px;border-radius:20px;display:flex;flex-direction:column;gap:8px}
+#composer input,#composer textarea{border-radius:14px;border:1px solid var(--rim);padding:8px 12px;outline:0;background:rgba(var(--w),.7);font-size:14px;resize:none;width:100%}
+#composer input:focus,#composer textarea:focus{background:rgba(var(--w),.9);border-color:rgba(var(--accent-rgb),.6)}
+.cmp-where{font-size:12px;font-weight:700;color:var(--ink-soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cmp-acts{display:flex;gap:8px;align-items:center}
+.cmp-acts span{margin-right:auto;font-size:12px;color:var(--ink-soft)}
+#board.commenting{cursor:crosshair}
+/* selection bar + marquee */
+#selBar{
+  position:fixed;z-index:18;bottom:76px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;
+  padding:6px 8px 6px 18px;border-radius:var(--pr);font-weight:700;font-size:14px;
+}
+#marquee{position:fixed;z-index:16;border:1.5px dashed var(--accent);background:rgba(var(--accent-rgb),.12);border-radius:8px;pointer-events:none}
+
+/* ---------- board ---------- */
+#board{
+  position:fixed;inset:0;z-index:1;overflow:hidden;touch-action:none;cursor:grab;
+  background-image:radial-gradient(circle,var(--dot) 1.4px,transparent 1.7px);
+  background-size:28px 28px;
+}
+#board.panning{cursor:grabbing}
+#board.selecting{cursor:crosshair}
+#world{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+#edges{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none;z-index:0}
+#arrow path{fill:var(--accent)}
+#arrowSel path{fill:var(--danger)}
+.e-glow{fill:none;stroke:var(--eglow);stroke-width:9;stroke-linecap:round;opacity:.7}
+.e-line{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;filter:drop-shadow(0 0 4px rgba(var(--accent-rgb),.75))}
+.e-flow{fill:none;stroke:var(--flow);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:1 16;animation:flow 1.1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-17}}
+.e-hit{fill:none;stroke:transparent;stroke-width:22;pointer-events:stroke;cursor:pointer}
+.edge.sel .e-line{stroke:var(--danger);filter:drop-shadow(0 0 5px rgba(255,90,110,.8))}
+.edge-del{pointer-events:all;cursor:pointer}
+.edge-del circle{fill:var(--danger);stroke:#fff;stroke-width:2;filter:drop-shadow(0 2px 4px rgba(150,20,40,.4))}
+.edge-del text{fill:#fff;font:700 13px system-ui;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+#tmpEdge{fill:none;stroke:var(--flow);stroke-width:3;stroke-dasharray:6 7;stroke-linecap:round;display:none;filter:drop-shadow(0 0 5px rgba(var(--accent-rgb),.9))}
+.ro .e-hit{pointer-events:none;cursor:default}
+
+/* ---------- nodes ---------- */
+.node{
+  position:absolute;width:330px;border-radius:var(--nr);z-index:1;
+  background:linear-gradient(160deg,rgba(var(--w),var(--ga)),rgba(var(--w),var(--gb)));
+  border:1.5px solid var(--rim);
+  box-shadow:var(--shadow),inset 0 1px 0 var(--shine),
+    inset 0 -12px 26px hsl(var(--h) 100% 70%/.2),0 0 30px hsl(var(--h) 100% 65%/.28);
+  -webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);
+  user-select:none;-webkit-user-select:none;
+  transition:opacity .25s,filter .25s,box-shadow .25s,outline-color .15s;
+}
+.node input,.node textarea{user-select:text;-webkit-user-select:text}
+.node.enter{animation:pop .5s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.72) translateY(16px)}to{opacity:1;transform:none}}
+.node::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:50px;border-radius:var(--nr) var(--nr) 70% 70%/var(--nr) var(--nr) 18px 18px;
+  background:linear-gradient(180deg,var(--cap),rgba(255,255,255,0));pointer-events:none;
+}
+.node>*{position:relative;z-index:1}
+.node:not(.dim):hover{box-shadow:var(--shadow),inset 0 1px 0 var(--shine),inset 0 -12px 26px hsl(var(--h) 100% 70%/.25),0 0 40px hsl(var(--h) 100% 65%/.5)}
+.node.starred{box-shadow:var(--shadow),inset 0 1px 0 var(--shine),inset 0 -12px 26px hsl(var(--h) 100% 70%/.2),0 0 38px rgba(255,200,60,.6)}
+.node.dragging{cursor:grabbing;box-shadow:0 22px 50px rgba(var(--sh),.35),inset 0 1px 0 var(--shine),0 0 44px hsl(var(--h) 100% 65%/.55)}
+.node.selected{outline:3px solid var(--accent);outline-offset:4px}
+.node.dim{opacity:.25;filter:saturate(.4)}
+.node.link-target{outline:3px solid #fff;box-shadow:0 0 0 7px rgba(var(--accent-rgb),.45),0 0 44px rgba(var(--accent-rgb),.8)}
+.node{cursor:default}
+.n-head{display:flex;align-items:center;gap:6px;min-height:52px;padding:6px 18px;cursor:grab}
+.n-head:active{cursor:grabbing}
+.ro .n-head{padding:6px 16px}
+.n-title,.s-text{
+  display:block;resize:none;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.3;
+  background:transparent;border:0;outline:0;color:var(--ink);cursor:text;min-width:0;
+}
+.n-title{flex:1;font-weight:700;font-size:16px;padding:5px 10px;border-radius:14px}
+.n-title:focus{background:rgba(var(--w),.7);box-shadow:inset 0 0 0 1px rgba(var(--accent-rgb),.45)}
+.n-title[readonly],.s-text[readonly]{cursor:inherit}
+.port{
+  position:absolute;top:26px;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;cursor:crosshair;z-index:3;touch-action:none;
+  background:radial-gradient(circle at 35% 30%,#fff,hsl(var(--h) 95% 72%) 55%,hsl(var(--h) 90% 52%));
+  border:2px solid #fff;box-shadow:0 0 10px hsl(var(--h) 100% 60%/.85);transition:transform .15s;
+}
+.port::after{content:"";position:absolute;inset:-9px}
+.port.in{left:0}.port.out{left:100%}
+.port:hover{transform:scale(1.4)}
+.ro .port{display:none}
+.hue-btn{
+  width:14px;height:14px;border-radius:5px;border:2px solid #fff;cursor:pointer;flex:none;padding:0;margin:0 2px;
+  background:linear-gradient(135deg,#fff,hsl(var(--h) 90% 62%) 55%,hsl(var(--h) 85% 48%));
+  box-shadow:0 0 6px hsl(var(--h) 100% 60%/.6);
+}
+.mini{
+  appearance:none;border:0;background:transparent;cursor:pointer;border-radius:999px;min-width:24px;height:24px;padding:0 6px;
+  font-size:13px;font-weight:700;color:var(--ink-soft);transition:background .15s,color .15s,transform .15s;flex:none;
+}
+.mini:hover{background:rgba(var(--w),.8);color:var(--ink);transform:scale(1.1)}
+.mini.danger:hover{color:var(--danger)}
+.star-btn{font-size:16px;line-height:1}
+.star-btn.on{color:var(--star);text-shadow:0 0 8px rgba(255,190,40,.9)}
+.n-head .star-btn,.n-head .mini{opacity:.9}
+.ro .star-btn{pointer-events:none}
+.ro .star-btn:not(.on){display:none}
+.n-meta{display:flex;align-items:center;gap:10px;padding:0 18px 8px}
+.pill{
+  appearance:none;border:1px solid rgba(255,255,255,.9);border-radius:999px;padding:3px 12px;font-size:12px;font-weight:700;cursor:pointer;flex:none;
+  box-shadow:inset 0 1px 0 #fff,0 2px 6px rgba(var(--sh),.18);transition:transform .15s;
+}
+.pill:hover{transform:scale(1.06)}
+.ro .pill{pointer-events:none}
+.pill.st-idea{background:linear-gradient(#d4eeff,#86c8ff);color:#0a4a8a}
+.pill.st-progress{background:linear-gradient(#ffe7a8,#ffbd3d);color:#7a4a00}
+.pill.st-done{background:linear-gradient(#b8f5dc,#4fd9a2);color:#065c3c}
+.prog{flex:1;height:8px;border-radius:99px;background:rgba(var(--w),.7);box-shadow:inset 0 1px 3px rgba(var(--sh),.25);overflow:hidden}
+.prog i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#6ee7b7,#22c58b);box-shadow:0 0 8px rgba(34,197,139,.7);transition:width .4s}
+.pcount{font-size:12px;font-weight:700;color:var(--ink-soft);min-width:30px;text-align:right}
+.chev-btn{
+  appearance:none;border:0;background:rgba(var(--w),.55);border-radius:50%;width:24px;height:24px;cursor:pointer;flex:none;font-size:13px;color:var(--ink-soft);
+  transition:transform .25s,background .15s;
+}
+.chev-btn:hover{background:rgba(var(--w),.95)}
+.collapsed .chev-btn{transform:rotate(-90deg)}
+.n-body{display:grid;grid-template-rows:1fr;transition:grid-template-rows .3s ease}
+.collapsed .n-body{grid-template-rows:0fr}
+.n-body-in{overflow:hidden;min-height:0}
+.pad{padding:2px 14px 22px 14px}
+.subs{list-style:none;margin:0;padding:0}
+.kids{margin-left:12px;padding-left:6px;border-left:1.5px dashed rgba(var(--accent-rgb),.4)}
+.kids.hidden{display:none}
+.row{display:flex;align-items:flex-start;gap:5px;padding:2px 0}
+.row>.chev{margin-top:4px}
+.row>.sbub{margin-top:4px}
+.s-text{flex:1;font-size:14px;padding:4px 7px;border-radius:12px}
+.s-text:focus{background:rgba(var(--w),.72);box-shadow:inset 0 0 0 1px rgba(var(--accent-rgb),.45)}
+.s-text.done{text-decoration:line-through;opacity:.55}
+.row{position:relative}
+.acts{position:absolute;right:0;top:1px;display:flex;gap:1px;padding:1px 3px;border-radius:999px;transition:background .15s}
+.acts .mini{display:none;min-width:22px;padding:0 4px}
+.row:hover .acts,.row:focus-within .acts{background:rgba(var(--w),.9);box-shadow:0 2px 8px rgba(var(--sh),.22)}
+.row:hover .acts .mini,.row:focus-within .acts .mini,.acts .star-btn.on{display:inline-block}   /* floats over the row, so text keeps its full width */
+.row.starred>.s-text{padding-right:30px}
+@media (hover:none){.acts .mini{display:inline-block}.row>.s-text{padding-right:80px}}
+.chev{appearance:none;border:0;background:transparent;width:18px;height:20px;padding:0;cursor:pointer;font-size:11px;color:var(--ink-soft);flex:none;transition:transform .2s}
+.chev.closed{transform:rotate(-90deg)}
+.chev.ghost{visibility:hidden}
+.sbub{
+  appearance:none;width:20px;height:20px;border-radius:50%;border:2px solid;position:relative;flex:none;cursor:pointer;padding:0;
+  box-shadow:inset 0 2px 3px rgba(255,255,255,.9),0 0 8px currentColor;transition:transform .15s;
+}
+.sbub:hover{transform:scale(1.18)}
+.ro .sbub{pointer-events:none}
+.sbub.st-idea{color:var(--idea);border-color:var(--idea);background:radial-gradient(circle at 35% 30%,#fff,#d8efff 60%,#a9d8ff)}
+.sbub.st-progress{color:var(--prog);border-color:var(--prog);background:conic-gradient(var(--prog) 0 50%,rgba(255,255,255,.85) 50% 100%)}
+.sbub.st-done{color:var(--done);border-color:var(--done);background:radial-gradient(circle at 35% 30%,#a8ffd9,var(--done))}
+.sbub.st-done::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:900;text-shadow:0 1px 2px rgba(0,80,50,.5)}
+.adder-in{
+  width:100%;margin-top:8px;border-radius:var(--pr);border:1px solid var(--rim);padding:7px 14px;font-size:13px;outline:0;
+  background:linear-gradient(180deg,rgba(var(--w),.55),rgba(var(--w),.3));box-shadow:inset 0 2px 5px rgba(var(--sh),.15);
+}
+.adder-in::placeholder,.field input::placeholder{color:var(--ink-soft);opacity:.75}
+.adder-in:focus{background:rgba(var(--w),.85)}
+.node>.grip{
+  position:absolute;right:7px;bottom:7px;width:20px;height:20px;cursor:nwse-resize;z-index:4;touch-action:none;opacity:0;transition:opacity .15s;
+  background:linear-gradient(135deg,transparent 0 46%,var(--ink-soft) 46% 56%,transparent 56% 68%,var(--ink-soft) 68% 78%,transparent 78%);
+}
+.node:hover>.grip,.node>.grip:active{opacity:.85}
+@media (hover:none){.node>.grip{opacity:.6}}
+.ro .grip{display:none}
+.ro .editonly{display:none!important}
+
+/* ---------- hint + toast ---------- */
+#hint{
+  position:fixed;z-index:15;left:14px;bottom:14px;max-width:min(470px,calc(100vw - 28px));padding:10px 16px;border-radius:22px;font-size:13px;color:var(--ink-soft);
+  transition:opacity .8s;pointer-events:none;
+}
+#hint.gone{opacity:0;pointer-events:none}
+#toast{
+  position:fixed;z-index:80;left:50%;bottom:26px;transform:translate(-50%,30px);opacity:0;pointer-events:none;
+  padding:10px 20px;border-radius:999px;font-weight:600;font-size:14px;transition:transform .3s,opacity .3s;max-width:90vw;text-align:center;
+}
+#toast.show{transform:translate(-50%,0);opacity:1}
+
+/* ---------- modals ---------- */
+.scrim{
+  position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;overflow:auto;
+  background:var(--scrim);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  transition:opacity .3s;
+}
+.scrim:not(.show){opacity:0;pointer-events:none}
+.card{
+  position:relative;width:min(540px,100%);border-radius:var(--cr);padding:26px 28px 22px;
+  background:linear-gradient(160deg,rgba(var(--w),calc(var(--ga) + .12)),rgba(var(--w),calc(var(--gb) + .2)));
+  transition:transform .35s cubic-bezier(.2,1.3,.4,1);
+}
+.scrim:not(.show) .card{transform:scale(.92) translateY(14px)}
+.card::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:90px;border-radius:var(--cr) var(--cr) 70% 70%/var(--cr) var(--cr) 30px 30px;
+  background:linear-gradient(180deg,var(--cap),rgba(255,255,255,0));pointer-events:none;
+}
+.card>*{position:relative}
+.card-head{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.card-head h1{margin:0;font-size:24px}
+.card-head p{margin:2px 0 0;color:var(--ink-soft);font-size:14px}
+.x-close{position:absolute;right:16px;top:16px;z-index:3;appearance:none;border:0;border-radius:50%;width:30px;height:30px;cursor:pointer;background:rgba(var(--w),.8);font-weight:700}
+.x-close:hover{background:rgba(var(--w),1)}
+.seg-wrap{display:flex;gap:6px;padding:5px;border-radius:var(--pr);background:rgba(var(--w),.5);box-shadow:inset 0 2px 6px rgba(var(--sh),.18);margin-bottom:16px}
+.seg{flex:1;appearance:none;border:0;border-radius:var(--pr);padding:8px 10px;font-weight:700;font-size:14px;cursor:pointer;background:transparent;color:var(--ink-soft);transition:all .2s}
+.seg.on{color:var(--ptext);background:linear-gradient(180deg,var(--p1),var(--p2) 50%,var(--p3) 51%,var(--p4));text-shadow:0 1px 1px var(--pshadow);box-shadow:0 3px 10px rgba(var(--accent-rgb),.4)}
+.card label{display:block;font-weight:700;font-size:13px;margin:12px 0 6px}
+.card label small{font-weight:500;color:var(--ink-soft)}
+.field{display:flex;gap:8px}
+.field input[type=text],.field input:not([type]),.keybox{
+  flex:1;min-width:0;border-radius:var(--pr);border:1px solid var(--rim);padding:10px 16px;outline:0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;
+  background:rgba(var(--w),.7);box-shadow:inset 0 2px 6px rgba(var(--sh),.2);
+}
+.keybox{display:flex;align-items:center;gap:8px;padding:6px 8px 6px 16px}
+.keybox code{flex:1;overflow-wrap:anywhere;font-size:13px}
+.keybox .pillbtn{padding:4px 12px;font-size:12px}
+.chk{display:flex!important;align-items:center;gap:8px;font-weight:500!important;color:var(--ink-soft)}
+.or{display:flex;align-items:center;gap:10px;margin:16px 0 12px;color:var(--ink-soft);font-size:12px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:rgba(var(--accent-rgb),.3)}
+.row-btns{display:flex;gap:8px;flex-wrap:wrap}
+.err{margin:12px 0 0;padding:8px 14px;border-radius:16px;background:rgba(255,90,110,.15);border:1px solid rgba(255,90,110,.5);color:var(--errc);font-size:13px;font-weight:600}
+.note{font-size:12.5px;color:var(--ink-soft);margin:10px 0 0;line-height:1.45}
+.warn{background:rgba(255,200,60,.22);border:1px solid rgba(255,190,40,.6);border-radius:16px;padding:8px 14px;font-size:13px;margin:0 0 4px}
+.foot{margin-top:16px;font-size:11.5px;color:var(--ink-soft);text-align:center}
+
+@media (max-width:1500px){.lbl{display:none}}
+@media (max-width:720px){
+  .toolbar{border-radius:26px;gap:6px 8px;padding:8px 10px;top:8px;left:8px;right:8px}
+  .tb-group{gap:6px}
+  .pillbtn{padding:6px 11px}
+  .pname{width:150px}
+  #hint{display:none}
+  #selBar{bottom:78px}
+}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---- batch 1: tags, due date, owner, search, tidy ---- */
+#search{width:110px;font-weight:500;cursor:text}
+#search:focus{width:190px}
+#btnUndo:disabled,#btnRedo:disabled{opacity:.4;pointer-events:none}
+.n-info{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:0 18px 8px}
+.n-info:empty{display:none}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;color:hsl(var(--c) 70% 22%);background:hsl(var(--c) 90% 88%);border:1px solid hsl(var(--c) 80% 97%);box-shadow:inset 0 1px 0 #fff;cursor:pointer;max-width:100%}
+.chip b{font-weight:700;opacity:.6;cursor:pointer;padding:0 1px}
+.chip b:hover{opacity:1}
+.ro .chip b{display:none}
+.tag-in,.own-in,.due-in{font:inherit;font-size:12px;border:1px dashed rgba(var(--sh),.3);background:rgba(var(--w),.55);color:var(--ink);border-radius:999px;padding:2px 9px;min-width:0}
+.tag-in{width:78px}.own-in{width:96px}.due-in{width:auto;padding:1px 6px}
+.ro .tag-in{display:none}
+.ro .own-in,.ro .due-in{border-style:solid;pointer-events:none;background:transparent}
+.ro .own-in:placeholder-shown,.ro .due-in.empty{display:none}
+.due-in.overdue{color:#b3122e;border-color:#ff5a6e;background:rgba(255,90,110,.14)}
+.due-in.soon{color:#8a5200;border-color:#ffbd3d;background:rgba(255,189,61,.2)}
+.due-in.fin{opacity:.6}
+.node.nomatch{opacity:.18;filter:saturate(.3)}
+.node.hit{outline:3px solid var(--accent);outline-offset:3px}
+#sres{position:fixed;z-index:21;left:50%;top:calc(var(--tbh,54px) + 18px);transform:translateX(-50%);width:min(420px,calc(100vw - 24px));max-height:50vh;overflow:auto;padding:8px;border-radius:calc(var(--cr) * .7)}
+.sr{display:block;width:100%;text-align:left;font:inherit;font-size:13px;border:0;background:transparent;color:var(--ink);padding:7px 10px;border-radius:10px;cursor:pointer}
+.sr:hover,.sr:focus-visible{background:rgba(var(--w),.8)}
+.sr small{display:block;color:var(--ink-soft);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sr-none{padding:8px 10px;color:var(--ink-soft);font-size:13px}
+.node.pulse{animation:ring 1s ease-out 2}
+.node.tidying{transition:left .55s cubic-bezier(.2,.8,.2,1),top .55s cubic-bezier(.2,.8,.2,1)}
+@media (max-width:1250px){#search{width:70px}#search:focus{width:150px}.pname{max-width:130px}}
+@media (max-width:720px){#search{width:56px}#search:focus{width:130px}}
+
+/* ---- tabs (several workflows open at once) ---- */
+.tabs{flex:1 0 100%;display:flex;align-items:center;gap:6px;overflow-x:auto;padding:7px 2px 2px;margin-top:1px;border-top:1px solid rgba(var(--accent-rgb),.2);scrollbar-width:thin}
+.tabs[hidden]{display:none}
+.tab{display:flex;align-items:center;flex:none;max-width:230px;border-radius:999px;border:1px solid rgba(255,255,255,.75);background:rgba(var(--w),.42);box-shadow:inset 0 1px 0 var(--shine);transition:background .2s,box-shadow .2s}
+.tab:hover{background:rgba(var(--w),.7)}
+.tab.on{background:rgba(var(--w),.97);box-shadow:inset 0 1px 0 #fff,0 3px 12px rgba(var(--sh),.2),0 0 14px rgba(var(--glow),.55)}
+.tab-b,.tab-x,.tab-add{font:inherit;color:var(--ink);background:transparent;border:0;cursor:pointer}
+.tab-b{display:flex;align-items:center;gap:7px;min-width:0;padding:5px 4px 5px 12px;font-size:13px;font-weight:700}
+.tab:not(.on) .tab-b{font-weight:600;color:var(--ink-soft)}
+.tab-dot{flex:none;width:9px;height:9px;border-radius:50%;background:hsl(var(--c) 80% 55%);box-shadow:0 0 6px hsl(var(--c) 90% 60%/.8)}
+.tab-dot.ro{background:transparent;border:2px solid hsl(var(--c) 15% 55%);box-shadow:none}
+.tab-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:150px}
+.tab-x{padding:4px 10px 4px 4px;font-size:11px;opacity:.55;border-radius:50%}
+.tab-x:hover{opacity:1;color:var(--danger)}
+.tab-add{flex:none;width:30px;height:30px;border-radius:50%;font-size:18px;line-height:1;border:1px dashed rgba(var(--sh),.35);color:var(--ink-soft)}
+.tab-add:hover{background:rgba(var(--w),.75);color:var(--ink)}
+.tab-b:focus-visible,.tab-x:focus-visible,.tab-add:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+#tabModal .card{max-height:calc(100vh - 32px);overflow:auto}
+.tm-opt{margin-top:14px;padding:12px 14px;border-radius:18px;background:rgba(var(--w),.4);border:1px solid rgba(255,255,255,.6)}
+.tm-opt h3{margin:0 0 2px;font-size:14px}
+.tm-opt .note{margin:2px 0 8px}
+.tm-row{display:flex;align-items:center;gap:8px;padding:5px 0}
+.tm-row span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:600}
+.tm-row .pillbtn{padding:4px 12px;font-size:12px}
+
+/* ---- batch 2: replies + resolve, who's online, pictures ---- */
+.pin-n{position:absolute;top:-6px;right:-8px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#fff;color:var(--ink);font-size:11px;font-weight:800;display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.25);pointer-events:none}
+.pin-bub{position:relative}
+.thr{margin:2px 0 6px;display:flex;flex-direction:column;gap:6px}
+.thr:empty{display:none}
+.thr-r{padding:6px 9px;border-radius:12px;background:rgba(var(--w),.55);border:1px solid var(--rim);font-size:13px}
+.thr-h{display:flex;align-items:center;gap:6px;font-size:12px}
+.thr-h span{color:var(--ink-soft);margin-right:auto}
+.thr-del{font:inherit;font-size:11px;border:0;background:transparent;cursor:pointer;opacity:.55;padding:0 2px}
+.thr-del:hover{opacity:1}
+.thr-del.armed{opacity:1;color:var(--danger);font-weight:700}
+.thr-b{margin-top:2px;white-space:pre-wrap;overflow-wrap:anywhere}
+.reply-box{display:flex;gap:6px;align-items:flex-end;margin:4px 0 6px}
+.reply-in{flex:1;min-width:0;font:inherit;font-size:13px;resize:none;border-radius:12px;border:1px solid var(--rim);background:rgba(var(--w),.8);color:var(--ink);padding:6px 9px}
+.reply-box .pillbtn{padding:5px 12px;font-size:12px}
+.done-tag{font-size:11px;font-weight:800;color:#0a7a4d;background:rgba(40,200,130,.18);border-radius:999px;padding:1px 8px}
+.citem.done{opacity:.78}
+.pcard .done-tag{margin-left:6px}
+#btnPeople.on{box-shadow:inset 0 1px 0 #fff,0 0 12px rgba(var(--glow),.7)}
+#peopleN{font-weight:800}
+#peopleMenu{position:fixed;z-index:30;width:270px;padding:12px 14px;border-radius:20px}
+#peopleMenu[hidden]{display:none!important}
+.pm-head{margin-bottom:8px}
+.pm-you{display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:8px}
+.pm-you input{flex:1;min-width:0;font:inherit;font-size:13px;border-radius:999px;border:1px solid var(--rim);background:rgba(var(--w),.8);color:var(--ink);padding:4px 10px}
+.pm-row{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:13px}
+.pm-row b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pm-dot{flex:none;width:10px;height:10px;border-radius:50%;background:hsl(var(--ph) 80% 55%);box-shadow:0 0 6px hsl(var(--ph) 90% 60%/.8)}
+.pm-role{font-size:11px;color:var(--ink-soft)}
+.pm-none{margin:4px 0 0;font-size:12.5px;color:var(--ink-soft);line-height:1.45}
+#cursors{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;z-index:6}
+.cur{position:absolute;transform:scale(calc(1 / var(--k,1)));transform-origin:0 0;transition:left 2.6s linear,top 2.6s linear;pointer-events:none}
+.cur-a{display:block;width:15px;height:19px;background:hsl(var(--ph) 80% 52%);clip-path:polygon(0 0,0 100%,28% 76%,52% 100%,68% 90%,46% 68%,80% 68%);filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
+.cur-n{position:absolute;left:13px;top:15px;white-space:nowrap;font-size:11.5px;font-weight:700;color:#fff;background:hsl(var(--ph) 70% 45%);border-radius:999px;padding:1px 8px;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.n-imgs{display:flex;flex-wrap:wrap;gap:6px;padding:0 18px 8px}
+.n-imgs:empty{display:none}
+.n-img{position:relative;flex:none;width:calc((100% - 18px) / 4);min-width:48px;aspect-ratio:1;border-radius:12px;overflow:hidden;cursor:zoom-in;border:1px solid var(--rim);background:rgba(var(--w),.5);box-shadow:0 2px 8px rgba(var(--sh),.15)}
+.n-img img{width:100%;height:100%;object-fit:cover;display:block;-webkit-user-drag:none}
+.n-img.loading{background:linear-gradient(90deg,rgba(var(--w),.35),rgba(var(--w),.8),rgba(var(--w),.35));background-size:200% 100%;animation:shimmer 1.2s linear infinite}
+@keyframes shimmer{to{background-position:-200% 0}}
+.n-img.bad{display:grid;place-items:center;font-size:11px;color:var(--ink-soft);text-align:center;cursor:pointer}
+.n-img.bad::after{content:"🖼 unavailable";padding:4px}
+.n-img-x{position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:10px;cursor:pointer;opacity:0;transition:opacity .15s}
+.n-img:hover .n-img-x,.n-img-x:focus-visible{opacity:1}
+@media (hover:none){.n-img-x{opacity:.85}}
+.n-img-add{flex:none;align-self:center;font:inherit;font-size:12px;border:1px dashed rgba(var(--sh),.3);background:rgba(var(--w),.55);color:var(--ink);border-radius:999px;padding:3px 11px;cursor:pointer}
+.n-img-add:hover{background:rgba(var(--w),.9)}
+.row.dropping{outline:3px dashed var(--accent);outline-offset:2px;border-radius:12px}
+.s-imgs{display:flex;flex-wrap:wrap;gap:6px;margin:1px 0 5px 46px}
+.s-imgs:empty{display:none}
+.s-imgs .n-img{width:76px;min-width:0;border-radius:10px}
+#lightbox{position:fixed;inset:0;z-index:60;background:rgba(10,20,30,.78);display:grid;place-items:center;cursor:zoom-out;backdrop-filter:blur(4px)}
+#lightbox[hidden]{display:none}
+#lightbox img{max-width:94vw;max-height:92vh;border-radius:14px;box-shadow:0 10px 50px rgba(0,0,0,.6);background:#fff}
+#lightbox .x-small{position:absolute;top:14px;right:14px}
+
+/* ---- main / start / end ideas ---- */
+.role-chip{cursor:default;font-size:11.5px}
+body:not(.ro) .role-chip{cursor:pointer}
+.role-chip.none{background:transparent;border:1px dashed rgba(var(--sh),.3);color:var(--ink-soft);box-shadow:none;font-weight:600}
+.role-chip:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.node.role-main{outline:3px solid rgba(255,184,28,.95);outline-offset:3px}
+.node.role-main .n-title{font-weight:800}
+.node.role-start{outline:3px solid hsl(145 65% 42% /.85);outline-offset:3px}
+.node.role-end{outline:3px solid hsl(350 75% 52% /.85);outline-offset:3px}
+.node.role-main.hit,.node.role-start.hit,.node.role-end.hit{outline-style:double}
+.prog.agg{box-shadow:0 0 0 1.5px rgba(255,184,28,.9)}
+</style>
+</head>
+<body class="preview ro">
+
+<div id="bg" aria-hidden="true"></div>
+
+<header class="toolbar glass" id="toolbar">
+  <div class="brand"><span class="logo"></span><input class="pname" id="projName" maxlength="80" spellcheck="false" autocomplete="off" placeholder="Name your project" aria-label="Project name" readonly></div>
+  <div class="tb-group">
+    <button class="pillbtn primary editonly" id="btnAdd" title="Add a new idea (or double-click the canvas)">＋ <span class="lbl">Idea</span></button>
+    <button class="pillbtn editonly" id="btnSelect" aria-pressed="false" title="Select several ideas to move them together (or hold Shift)">⬚ <span class="lbl">Select</span></button>
+    <button class="pillbtn editonly" id="btnUndo" title="Undo (Ctrl+Z)" aria-label="Undo" disabled>↶</button>
+    <button class="pillbtn editonly" id="btnRedo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo" disabled>↷</button>
+    <button class="pillbtn editonly" id="btnTidy" title="Auto-tidy: arrange all ideas neatly along their connections">✨ <span class="lbl">Tidy</span></button>
+    <input class="pillbtn" id="search" type="search" placeholder="Search…  ( / )" title="Search ideas, sub-ideas, tags and people. Start with # to find a tag." aria-label="Search" autocomplete="off" spellcheck="false">
+    <select class="pillbtn" id="filter" title="Highlight ideas by status" aria-label="Filter by status">
+      <option value="all">All</option>
+      <option value="idea">Idea</option>
+      <option value="progress">In Progress</option>
+      <option value="done">Done</option>
+      <option value="star">★ Starred</option>
+    </select>
+  </div>
+  <div class="spacer"></div>
+  <div class="tb-group">
+    <button class="pillbtn" id="btnExport" title="Download as JSON">⬇ <span class="lbl">Export</span></button>
+    <button class="pillbtn editonly" id="btnImport" title="Import JSON (replaces current)">⬆ <span class="lbl">Import</span></button>
+    <input type="file" id="fileIn" accept="application/json,.json" hidden>
+    <button class="pillbtn" id="btnTheme" aria-haspopup="true" aria-expanded="false" title="Change theme">🎨 <span class="lbl">Theme</span></button>
+    <button class="pillbtn" id="btnKeys">🔑 <span class="lbl" id="keysLbl">Keys</span></button>
+    <span class="badge" id="modeBadge">Locked</span>
+    <span class="badge" id="saveBadge"></span>
+    <button class="pillbtn" id="btnPeople" aria-expanded="false" title="Who's online">👥 <span id="peopleN"></span></button>
+    <button class="pillbtn" id="btnComments" aria-expanded="false" title="Comments">💬 <span class="lbl">Comments</span><span class="cbadge" id="cBadge" hidden>0</span></button>
+  </div>
+  <div class="tabs" id="tabs" role="tablist" aria-label="Open workflows" hidden></div>
+</header>
+
+<main id="board" tabindex="-1" aria-label="Idea workflow canvas">
+  <div id="world">
+    <svg id="edges" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f9bff"/></marker>
+        <marker id="arrowSel" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff5a6e"/></marker>
+      </defs>
+      <g id="edgeLayer"></g>
+      <path id="tmpEdge"/>
+    </svg>
+    <div id="pins"></div>
+    <div id="cursors" aria-hidden="true"></div>
+  </div>
+</main>
+
+<div id="sres" class="glass" hidden></div>
+<div id="hint" class="glass">Drag the canvas to pan · wheel / pinch to zoom · double-click to add an idea · drag from a ● port to connect · Shift-click or Shift-drag to select several · drag a box’s bottom-right corner to resize · right-click anywhere to comment</div>
+<div id="zoomBar" class="glass tb-group">
+  <button class="pillbtn" id="btnZoomOut" title="Zoom out" aria-label="Zoom out">−</button>
+  <span class="zoomlbl" id="zoomLbl">100%</span>
+  <button class="pillbtn" id="btnZoomIn" title="Zoom in" aria-label="Zoom in">＋</button>
+  <button class="pillbtn" id="btnFit" title="Fit everything in view">⤢ <span class="lbl">Fit</span></button>
+</div>
+<div id="marquee" hidden></div>
+<aside id="cpanel" class="glass" hidden aria-label="Comments">
+  <div class="cp-head"><b id="cpTitle">Comments</b><span class="spacer"></span><button class="x-small" id="cpClose" aria-label="Close comments">✕</button></div>
+  <div class="cp-tools"><button class="pillbtn primary" id="cpAdd">＋ Add comment</button><button class="pillbtn" id="cpHideAll">🙈 Hide all</button><button class="pillbtn" id="cpResolved">✓ Show resolved</button></div>
+  <div class="cp-list" id="cpList"></div>
+  <p class="cp-empty" id="cpEmpty">No comments yet. Right-click anywhere on the canvas (or press “＋ Add comment”, or long-press on a touch screen) to leave one.</p>
+</aside>
+<div id="composer" class="glass" hidden role="dialog" aria-label="New comment">
+  <div class="cmp-where" id="cmpWhere"></div>
+  <input id="cmpName" maxlength="40" placeholder="Your name" autocomplete="off" aria-label="Your name">
+  <textarea id="cmpText" rows="3" maxlength="500" placeholder="Write a comment…  (Ctrl/Cmd+Enter to post)" aria-label="Comment"></textarea>
+  <div class="cmp-acts"><span id="cmpCount">0/500</span><button class="pillbtn" id="cmpCancel">Cancel</button><button class="pillbtn primary" id="cmpPost">Post</button></div>
+</div>
+<div id="selBar" class="glass" hidden><span id="selCount"></span><button class="pillbtn" id="selClear">Clear</button><button class="pillbtn danger" id="selDelete">🗑 Delete</button></div>
+<div id="peopleMenu" class="glass" hidden role="dialog" aria-label="Who's online">
+  <div class="pm-head"><b>Online now</b></div>
+  <label class="pm-you">You are <input id="pmName" maxlength="40" placeholder="Your name" autocomplete="off" spellcheck="false"></label>
+  <div id="pmList"></div>
+  <p class="pm-none" id="pmNone">Nobody else is here right now. Send the link to a friend!</p>
+</div>
+<div id="lightbox" hidden role="dialog" aria-label="Picture"><img alt="Picture, full size"><button class="x-small" id="lbClose" aria-label="Close picture">✕</button></div>
+<div id="themeMenu" class="thememenu glass" hidden role="menu" aria-label="Themes"></div>
+<div id="toast" class="glass" role="status" aria-live="polite"></div>
+
+<!-- ================= KEY ENTRY MODAL ================= -->
+<div class="scrim show" id="keyModal" role="dialog" aria-modal="true" aria-labelledby="kmTitle">
+  <div class="card glass">
+    <button class="x-close" id="kmClose" aria-label="Close" hidden>✕</button>
+    <div class="card-head">
+      <span class="logo big"></span>
+      <div><h1 id="kmTitle">Idea Flow</h1><p>Map ideas, nest sub-ideas, connect the flow.</p></div>
+    </div>
+    <div class="seg-wrap" role="tablist">
+      <button class="seg on" data-tab="edit" role="tab">🔑 Edit key</button>
+      <button class="seg" data-tab="view" role="tab">👁 Read-only key</button>
+    </div>
+
+    <section id="tabEdit">
+      <div id="editMain">
+        <label for="editKeyIn">Edit key <small>— loads your workflow and unlocks editing &amp; saving</small></label>
+        <div class="field">
+          <input id="editKeyIn" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="EDIT-XXXX-XXXX-XXXX-XXXX-XXXX">
+          <button class="pillbtn primary" id="btnLogin">Unlock</button>
+        </div>
+        <label class="chk"><input type="checkbox" id="remember"> Remember this key on this device</label>
+        <div class="or"><span>or start fresh</span></div>
+        <div class="row-btns">
+          <button class="pillbtn" id="btnGen">✨ Generate a new edit key</button>
+          <button class="pillbtn" id="btnDemo">▶ Try the demo</button>
+        </div>
+      </div>
+      <div id="genPanel" hidden>
+        <p class="warn">Save your edit key now — it can’t be recovered. Anyone who has it can edit this workflow.</p>
+        <label>Edit key <small>(keep private)</small></label>
+        <div class="keybox"><code id="genEdit"></code><button class="pillbtn" data-copy="genEdit">Copy</button></div>
+        <label>Read-only share key <small>(safe to give to friends)</small></label>
+        <div class="keybox"><code id="genShare"></code><button class="pillbtn" data-copy="genShare">Copy</button></div>
+        <label class="chk"><input type="checkbox" id="genSample" checked> Start with sample ideas</label>
+        <div class="row-btns" style="margin-top:14px">
+          <button class="pillbtn primary" id="btnCreate">Create workspace</button>
+          <button class="pillbtn" id="btnGenBack">Back</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="tabView" hidden>
+      <label for="shareKeyIn">Read-only share key or link <small>— view everything, change nothing</small></label>
+      <div class="field">
+        <input id="shareKeyIn" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="VIEW-XXXX-XXXX-XXXX-XXXX">
+        <button class="pillbtn primary" id="btnShare">Open</button>
+      </div>
+      <p class="note">Got a link like <code>…/idea.html?share=VIEW-…</code>? Just open it, or paste it here. Viewers can look around, leave comments, and export a copy — they can’t add, edit, move, delete or mark anything.</p>
+    </section>
+
+    <p class="err" id="keyErr" role="alert" hidden></p>
+    <p class="foot" id="backendNote"></p>
+  </div>
+</div>
+
+<!-- ================= NEW TAB ================= -->
+<div class="scrim" id="tabModal" role="dialog" aria-modal="true" aria-labelledby="tmTitle">
+  <div class="card glass">
+    <button class="x-close" id="tmClose" aria-label="Close">✕</button>
+    <div class="card-head"><div><h1 id="tmTitle">New tab</h1><p>Work on more than one workflow at a time.</p></div></div>
+    <label for="tmName">Name <small>— for a new workflow (optional)</small></label>
+    <input id="tmName" type="text" maxlength="80" autocomplete="off" spellcheck="false" placeholder="e.g. Weekend plans" style="width:100%">
+    <div class="tm-opt" id="tmHere">
+      <h3>➕ New workflow in this space</h3>
+      <p class="note">Uses the <b>same edit key</b> as your current tab, so anyone you gave that key to sees all of its workflows.</p>
+      <button class="pillbtn primary" id="tmCreateHere">Create here</button>
+    </div>
+    <div class="tm-opt">
+      <h3>🔓 New separate workflow</h3>
+      <p class="note">Gets its <b>own edit key and share key</b>, so you can give it to different people.</p>
+      <button class="pillbtn" id="tmCreateSep">Create with new keys</button>
+    </div>
+    <div class="tm-opt">
+      <h3>🤝 Open someone else’s workflow</h3>
+      <p class="note">Paste a friend’s <b>edit key</b> to work on theirs next to yours, or a share key / link to just view it.</p>
+      <div class="field"><input id="tmKey" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="EDIT-… or VIEW-… or a share link"><button class="pillbtn primary" id="tmOpen">Open</button></div>
+    </div>
+    <div class="tm-opt" id="tmOthers" hidden>
+      <h3>📂 Other workflows in this space</h3>
+      <div id="tmList"></div>
+    </div>
+    <label class="chk" style="margin-top:14px"><input type="checkbox" id="tmRemember"> Remember my open tabs on this device <small>(stores their keys here)</small></label>
+    <p class="err" id="tmErr" role="alert" hidden></p>
+  </div>
+</div>
+
+<!-- ================= KEYS PANEL (edit mode) ================= -->
+<div class="scrim" id="keysModal" role="dialog" aria-modal="true" aria-labelledby="kpTitle">
+  <div class="card glass">
+    <button class="x-close" id="kpClose" aria-label="Close">✕</button>
+    <div class="card-head"><span class="logo big"></span><div><h1 id="kpTitle">Your keys</h1><p>Edit key = full control. Share key = view only.</p></div></div>
+    <label>Edit key <small>(private)</small></label>
+    <div class="keybox"><code id="kpEdit"></code><button class="pillbtn" id="kpReveal">Show</button><button class="pillbtn" id="kpCopyEdit">Copy</button></div>
+    <label>Read-only share key</label>
+    <div class="keybox"><code id="kpShare"></code><button class="pillbtn" id="kpCopyShare">Copy</button></div>
+    <label>Read-only share link</label>
+    <div class="keybox"><code id="kpLink"></code><button class="pillbtn primary" id="kpCopyLink">Copy link</button></div>
+    <div class="row-btns" style="margin-top:16px">
+      <button class="pillbtn danger" id="kpRotate" title="Invalidates the old share key/link">↻ New share key</button>
+      <button class="pillbtn" id="kpForget">Forget saved key</button>
+      <button class="pillbtn" id="kpLock">🔒 Lock &amp; switch</button>
+    </div>
+    <p class="note" id="kpNote"></p>
+  </div>
+</div>
+
+<script>
+/* =====================================================================================
+   IDEA FLOW — single-file idea workflow + sub-idea tree ("Aero bubbles" UI)
+   =====================================================================================
+
+   HOW THE KEY SYSTEM WORKS
+   ------------------------
+   • Edit key  (EDIT-XXXX-XXXX-XXXX-XXXX-XXXX, ~100 bits)  → load + edit + save.
+   • Share key (VIEW-XXXX-XXXX-XXXX-XXXX,      ~80 bits)   → read-only. Link form: idea.html?share=VIEW-…
+   • The browser UI also hides/blocks every editing control in read-only mode, BUT a UI check is never
+     real security. Real enforcement must live in the backend: the share key can only call a
+     "load" function, and only the edit key can call "save". The adapter interface below is shaped
+     so that's exactly how a database plugs in.
+
+   STORAGE LAYER (pluggable)
+   -------------------------
+   An adapter implements 5 async methods:
+       createWorkspace(editKey, shareKey, data)  -> { version }
+       loadByEditKey(editKey)                    -> { data, shareKey, version } | null
+       loadByShareKey(shareKey)                  -> { data, version }           | null   (NEVER returns the edit key)
+       save(editKey, data, baseVersion)          -> { ok:true, version }                      saved
+                                                 |  { ok:false, version, data }               someone saved first → client merges + retries
+                                                 (throws if the edit key is wrong)
+       rotateShareKey(editKey, newShareKey)      -> void            (throws if the edit key is wrong)
+
+   COMMENTS (the ONE thing a read-only share key may write)
+       listComments(key)                         -> [ {id, author, body, x, y, node_id, dx, dy, created} ]    key = share key OR edit key
+       addComment(key, comment, token)           -> the saved comment                                         key = share key OR edit key
+       deleteComment(key, id, token)             -> void   edit key: any comment · share key: only the comment made with the same private token
+   Comments are stored apart from the workflow data, so a share key can post comments but still cannot change, move,
+   mark or delete a single idea. Server side: run supabase-setup.sql.
+       addComment(key, {…, parent_id}, token)    -> a reply when parent_id is set (replies inherit the thread's position)
+       resolveComment(key, id, resolved, token)  -> void   edit key: any thread · share key: only threads you started
+
+   WHO'S ONLINE + PICTURES (also written through the share key / edit key, never touching the workflow data)
+       ping(key, clientId, name, x, y)           -> [ {client_id, name, is_editor, x, y} ]   the OTHER people seen in the last ~12 s
+       addImage(editKey, base64Jpeg)             -> { id }            EDIT key only (the app shrinks each picture to ~300 KB first)
+       getImage(key, id)                         -> base64Jpeg | null  share key OR edit key
+
+   REAL-TIME CO-EDITING (several people holding the same edit key)
+   ---------------------------------------------------------------
+   • Every workspace row has an integer `version`. A save only succeeds if you saved on top of the latest version
+     (compare-and-swap done atomically inside the database).
+   • If your friend saved first, the database hands back their copy; the browser does a 3-way merge
+     (last-synced copy / your copy / their copy) per idea, per sub-idea and per field, then saves again.
+     Different ideas, different sub-ideas or different fields never overwrite each other. If you both edit the
+     SAME text at the same moment, yours wins on your screen and theirs gets it on their next sync.
+     Edit beats delete: if one of you deletes something the other just changed, it stays.
+   • Everyone polls every CONFIG.pollMs (3 s) and when the tab becomes visible again, so changes show up within seconds.
+
+   Included adapters:
+     1) LocalAdapter     – localStorage demo (default). Works offline. Keys only work in THIS browser.
+     2) SupabaseAdapter  – real cross-device sync + enforced permissions. Needs the SQL below.
+     3) FirebaseAdapter  – stub with notes (use callable Cloud Functions with the same 5 operations).
+
+   >>> TO CONNECT SUPABASE (steps) <<<
+     a) Create a project at supabase.com. Open SQL Editor and run the SQL below.
+     b) Put your Project URL + anon (public) key in CONFIG.supabase further down, and set
+        CONFIG.backend = 'supabase'.
+     c) Deploy this file anywhere (GitHub Pages is fine). The anon key is PUBLIC by design; it is safe to
+        ship because the table has RLS enabled with NO policies (anon can't touch it directly) and the only
+        doors in are the SECURITY DEFINER functions below, which check the key hash themselves.
+        NEVER put the service_role key in this file.
+
+   ---- SQL (run once in Supabase) -------------------------------------------------------
+   ALL the SQL lives in ONE file next to this one: supabase-setup.sql
+   Supabase > SQL Editor > New query > paste the whole file > Run.
+   It is safe to run on a new project or on one that already has an older version (it never deletes your workflows),
+   and it covers: workflows + keys, comments, comment replies + resolve, who's online, and pictures on ideas.
+*/
+
+(() => {
+'use strict';
+
+/* ===================== CONFIG — PLUG IN YOUR DATABASE HERE ===================== */
+const CONFIG = {
+  backend: 'supabase',                                // 'local' (demo) | 'supabase' | 'firebase'
+  supabase: {
+    url:     'https://jtajvgzqblclgjlrshfe.supabase.co',      // <-- Supabase Project URL
+    anonKey: 'sb_publishable_2G_ryqdlxNGl-MzAqHscFw_tyKVDNQt'                 // <-- Supabase PUBLISHABLE key (sb_publishable_…) or legacy anon key (eyJ…). NEVER a secret/service_role key!
+  },
+  firebase: {                                          // <-- only if you build the Firebase variant
+    functionsBaseUrl: 'https://REGION-PROJECT.cloudfunctions.net'
+  },
+  pollMs: 3000                                         // how often everyone checks for changes made by others
+};
+
+/* ===================== small utils ===================== */
+const $ = (s, r = document) => r.querySelector(s);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const clone = o => JSON.parse(JSON.stringify(o));
+const uid = () => 'i' + Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
+const ST = ['idea', 'progress', 'done'];
+const ROLES = ['', 'main', 'start', 'end'];
+const LABEL = { idea: 'Idea', progress: 'In Progress', done: 'Done' };
+const HUES = [205, 165, 280, 335, 40, 105];
+const nextStatus = s => ST[(ST.indexOf(s) + 1) % ST.length];
+const PORT_Y = 26;
+const DEFAULT_W = 330, MIN_W = 240, MAX_W = 900;          // idea box width limits (px)
+/* auto-grow a textarea to fit its text so long sub-ideas wrap instead of being cut off */
+function autosize(t) { if (!t.offsetParent) return; t.style.height = '0px'; t.style.height = t.scrollHeight + 'px'; }
+const autosizeAll = el => el.querySelectorAll('textarea').forEach(autosize);
+const fileSafe = s => String(s || '').normalize('NFKC').replace(/[^\p{L}\p{N} ._-]+/gu, '').replace(/\s+/g, ' ').trim().slice(0, 60);
+
+function h(tag, attrs = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === 'class') e.className = v;
+    else if (k === 'text') e.textContent = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (v === true) e.setAttribute(k, '');
+    else if (v !== false && v != null) e.setAttribute(k, v);
+  }
+  for (const c of kids.flat()) if (c != null) e.append(c);
+  return e;
+}
+const svgEl = (tag, attrs = {}) => {
+  const e = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  return e;
+};
+
+/* ===================== keys + hashing ===================== */
+const ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // 32 symbols, no 0/O/1/I → 5 bits each, unbiased with &31
+function randGroup(n) {
+  const a = new Uint8Array(n); crypto.getRandomValues(a);
+  return Array.from(a, b => ALPHA[b & 31]).join('');
+}
+const genKey = (prefix, groups) => prefix + Array.from({ length: groups }, () => randGroup(4)).join('-');
+const genEditKey = () => genKey('EDIT-', 5);
+const genShareKey = () => genKey('VIEW-', 4);
+const EDIT_RE = /^EDIT-([A-Z2-9]{4}-){4}[A-Z2-9]{4}$/;
+const SHARE_RE = /^VIEW-([A-Z2-9]{4}-){3}[A-Z2-9]{4}$/;
+const normKey = s => String(s || '').trim().toUpperCase().replace(/\s+/g, '');
+function extractShare(raw) {
+  const m = /[?&]share=([^&#\s]+)/i.exec(String(raw || ''));
+  let v = raw; if (m) { try { v = decodeURIComponent(m[1]); } catch { v = m[1]; } }
+  return normKey(v);
+}
+function cyrb53(str, seed = 0) { // weak fallback hash, ONLY used by the local demo when crypto.subtle is unavailable
+  let h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed;
+  for (let i = 0, ch; i < str.length; i++) { ch = str.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return 4294967296 * (2097151 & h2) + (h1 >>> 0);
+}
+async function hashKey(k) {
+  if (window.crypto && crypto.subtle) {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(k));
+    return Array.from(new Uint8Array(buf), b => b.toString(16).padStart(2, '0')).join('');
+  }
+  return 'f' + cyrb53(k).toString(16);
+}
+
+/* ===================== data model + sanitising ===================== */
+/*
+  data = { version:1, name:'Project name',
+           nodes:[{ id,x,y,w,title,status,star,collapsed,hue,
+                    subs:[{ id,text,status,star,collapsed,children:[…same shape…] }] }],
+           edges:[{ id, from, to }] }
+*/
+const str = (v, max) => (typeof v === 'string' ? v : '').slice(0, max);
+const num = (v, d) => (Number.isFinite(+v) ? +v : d);
+const safeId = (v, seen) => { const id = typeof v === 'string' && /^[\w-]{1,40}$/.test(v) && !seen.has(v) ? v : uid(); seen.add(id); return id; };
+
+function cleanTags(a) {
+  const out = []; if (!Array.isArray(a)) return out;
+  for (const t of a) { const v = str(t, 24).replace(/[\r\n#]+/g, ' ').trim(); if (v && !out.some(x => x.toLowerCase() === v.toLowerCase())) out.push(v); if (out.length >= 8) break; }
+  return out;
+}
+function cleanIds(a) {
+  const out = []; if (!Array.isArray(a)) return out;
+  for (const t of a) if (typeof t === 'string' && /^[\w-]{1,40}$/.test(t) && !out.includes(t)) { out.push(t); if (out.length >= 4) break; }
+  return out;
+}
+function sanitize(d) {
+  const out = { version: 1, name: str(d && d.name, 80).replace(/[\r\n]+/g, ' '), nodes: [], edges: [] };
+  const seen = new Set();
+  const subs = (arr, depth) => (!Array.isArray(arr) || depth > 8) ? [] : arr.slice(0, 200).filter(s => s && typeof s === 'object').map(s => ({
+    id: safeId(s.id, seen), text: str(s.text, 300).replace(/[\r\n]+/g, ' '), status: ST.includes(s.status) ? s.status : 'idea',
+    star: !!s.star, collapsed: !!s.collapsed, imgs: cleanIds(s.imgs).slice(0, 3), children: subs(s.children, depth + 1)
+  }));
+  const rawNodes = Array.isArray(d && d.nodes) ? d.nodes.slice(0, 300) : [];
+  for (const n of rawNodes) {
+    if (!n || typeof n !== 'object') continue;
+    out.nodes.push({
+      id: safeId(n.id, seen), x: Math.round(clamp(num(n.x, 0), -20000, 20000)), y: Math.round(clamp(num(n.y, 0), -20000, 20000)),
+      w: Math.round(clamp(num(n.w, DEFAULT_W), MIN_W, MAX_W)), title: str(n.title, 120).replace(/[\r\n]+/g, ' '), status: ST.includes(n.status) ? n.status : 'idea', star: !!n.star, collapsed: !!n.collapsed,
+      hue: ((Math.floor(num(n.hue, 0)) % HUES.length) + HUES.length) % HUES.length, subs: subs(n.subs, 0),
+      role: ROLES.includes(n.role) ? n.role : '', tags: cleanTags(n.tags), imgs: cleanIds(n.imgs), due: /^\d{4}-\d{2}-\d{2}$/.test(n.due) ? n.due : '', owner: str(n.owner, 40).replace(/[\r\n]+/g, ' ').trim()
+    });
+  }
+  const ids = new Set(out.nodes.map(n => n.id)), pairs = new Set();
+  for (const e of (Array.isArray(d && d.edges) ? d.edges.slice(0, 1000) : [])) {
+    if (!e || !ids.has(e.from) || !ids.has(e.to) || e.from === e.to) continue;
+    const key = e.from + '>' + e.to; if (pairs.has(key)) continue; pairs.add(key);
+    out.edges.push({ id: safeId(e.id, seen), from: e.from, to: e.to });
+  }
+  return out;
+}
+
+function sampleData() {
+  const S = (text, status = 'idea', children = [], star = false) => ({ id: uid(), text, status, star, collapsed: false, children });
+  const N = (x, y, title, status, hue, subs, star = false) => ({ id: uid(), x, y, title, status, star, collapsed: false, hue, subs });
+  const a = N(60, 130, '🌱 Pocket Garden app', 'progress', 1, [
+    S('Core promise: plants that remind you to water them', 'progress', [
+      S('Photo-based plant ID', 'idea', [], true), S('Smart watering schedule', 'progress')]),
+    S('Name & brand ideas', 'idea', [S('Sproutly'), S('Leafy Loop')]),
+    S('Who is it for?', 'done')], true);
+  const b = N(470, 30, '🔬 Validate', 'progress', 0, [
+    S('Interview 5 plant owners', 'done'), S('Landing page + waitlist', 'progress'), S('Pricing gut-check', 'idea')]);
+  const c = N(470, 360, '🧪 Prototype', 'idea', 2, [
+    S('Clickable design flow', 'done'), S('Camera → plant ID spike', 'progress', [S('Try an on-device model'), S('Compare cloud APIs')]), S('Reminder notifications', 'idea')]);
+  const d = N(890, 190, '🚀 Launch', 'idea', 3, [
+    S('App store assets', 'idea'), S('Beta group of 20', 'idea'),
+    S('Community & press', 'idea', [S('Show-and-tell post'), S('Houseplant subreddit AMA')])]);
+  const e = N(60, 520, '💡 Parking lot', 'idea', 4, [S('Plant swap marketplace', 'idea', [], true), S('Seasonal care tips feed')]);
+  const E = (f, t) => ({ id: uid(), from: f.id, to: t.id });
+  return { version: 1, name: 'Pocket Garden', nodes: [a, b, c, d, e], edges: [E(a, b), E(a, c), E(b, d), E(c, d)] };
+}
+const starterData = () => ({ version: 1, name: '', nodes: [{ id: uid(), x: 80, y: 140, w: DEFAULT_W, title: 'My first idea', status: 'idea', star: false, collapsed: false, hue: 0, subs: [], role: '', tags: [], imgs: [], due: '', owner: '' }], edges: [] });
+
+/* ===================== STORAGE ADAPTERS ===================== */
+
+/* ---- 1) Local demo adapter (localStorage). Same API a real backend must provide. ---- */
+const DB_KEY = 'ideaflow.db.v1';
+class LocalAdapter {
+  constructor() { this.label = 'Local demo (localStorage) — keys only work in this browser until you connect a backend'; }
+  _db() { try { return JSON.parse(localStorage.getItem(DB_KEY)) || { workspaces: {} }; } catch { return { workspaces: {} }; } }
+  _put(db) { localStorage.setItem(DB_KEY, JSON.stringify(db)); }
+  async createWorkspace(editKey, shareKey, data) {
+    const db = this._db(), hsh = await hashKey(editKey);
+    db.workspaces[hsh] = { shareKey, data: clone(data), version: 1 }; this._put(db); return { version: 1 };
+  }
+  async loadByEditKey(editKey) {
+    const w = this._db().workspaces[await hashKey(editKey)];
+    return w ? { data: clone(w.data), shareKey: w.shareKey, version: w.version } : null;
+  }
+  async loadByShareKey(shareKey) {                     // read-only door: never exposes the edit key / hash
+    for (const w of Object.values(this._db().workspaces)) if (w.shareKey === shareKey) return { data: clone(w.data), version: w.version };
+    return null;
+  }
+  async save(editKey, data, baseVersion) {             // only door that mutates data; verifies the EDIT key
+    const db = this._db(), hsh = await hashKey(editKey), w = db.workspaces[hsh];
+    if (!w) throw new Error('Invalid edit key');
+    if (w.version !== baseVersion) return { ok: false, version: w.version, data: clone(w.data) };   // someone saved first
+    w.data = clone(data); w.version++; this._put(db); return { ok: true, version: w.version };
+  }
+  async rotateShareKey(editKey, newShareKey) {
+    const db = this._db(), hsh = await hashKey(editKey);
+    if (!db.workspaces[hsh]) throw new Error('Invalid edit key');
+    db.workspaces[hsh].shareKey = newShareKey; db.workspaces[hsh].version++; this._put(db);
+  }
+  /* comments: readable/postable with the share key OR the edit key */
+  async _ws(key) {
+    const db = this._db(), isEdit = key.startsWith('EDIT-');
+    const w = isEdit ? db.workspaces[await hashKey(key)] : Object.values(db.workspaces).find(x => x.shareKey === key);
+    if (!w) throw new Error('Invalid key');
+    return { db, w, isEdit };
+  }
+  async listComments(key) { const { w } = await this._ws(key); return (w.comments || []).map(({ _h, ...pub }) => pub); }
+  async addComment(key, c, token) {
+    const { db, w } = await this._ws(key); w.comments = w.comments || [];
+    if (!c.body.trim() || c.body.length > 500) throw new Error('Comment must be 1–500 characters');
+    if (w.comments.length >= 500) throw new Error('Comment limit reached (500)');
+    let pos = { x: c.x, y: c.y, node_id: c.node_id || null, dx: c.dx ?? null, dy: c.dy ?? null }, parent = null;
+    if (c.parent_id) {
+      const par = w.comments.find(q => q.id === c.parent_id && !q.parent_id);
+      if (!par) throw new Error('The comment you are replying to no longer exists');
+      parent = par.id; pos = { x: par.x, y: par.y, node_id: par.node_id, dx: par.dx, dy: par.dy };
+    }
+    const row = { id: uid(), author: (c.author || '').trim().slice(0, 40) || 'Guest', body: c.body.trim(), ...pos, parent_id: parent, resolved: false, created: Date.now(), _h: await hashKey(token) };
+    w.comments.push(row); this._put(db); const { _h, ...pub } = row; return pub;
+  }
+  async resolveComment(key, id, resolved, token) {
+    const { db, w, isEdit } = await this._ws(key), c = (w.comments || []).find(q => q.id === id && !q.parent_id);
+    if (!c) throw new Error('Not allowed');
+    if (!isEdit && c._h !== await hashKey(token)) throw new Error('Not allowed');
+    c.resolved = !!resolved; this._put(db);
+  }
+  async ping(key, client, name, x, y) {                          // who's online (local demo: only other tabs of this browser)
+    const { db, w, isEdit } = await this._ws(key), now = Date.now(); w.presence = w.presence || {};
+    for (const [k, v] of Object.entries(w.presence)) if (now - v.seen > 30000) delete w.presence[k];
+    w.presence[client] = { name: String(name || 'Guest').slice(0, 40), is_editor: isEdit, x, y, seen: now }; this._put(db);
+    return Object.entries(w.presence).filter(([k, v]) => k !== client && now - v.seen < 12000).map(([k, v]) => ({ client_id: k, name: v.name, is_editor: v.is_editor, x: v.x, y: v.y }));
+  }
+  async addImage(editKey, b64) {
+    const { db, w, isEdit } = await this._ws(editKey); if (!isEdit) throw new Error('Only people with the edit key can add pictures');
+    if (!/^\/9j\/[A-Za-z0-9+/]+=*$/.test(b64) || b64.length > 450000) throw new Error('Not a JPEG picture, or too large');
+    w.images = w.images || {}; if (Object.keys(w.images).length >= 150) throw new Error('Picture limit reached (150)');
+    const id = uid(); w.images[id] = b64;
+    try { this._put(db); } catch { delete w.images[id]; throw new Error('Browser storage is full (local demo mode)'); }
+    return { id };
+  }
+  async getImage(key, id) { const { w } = await this._ws(key); return (w.images && w.images[id]) || null; }
+  async deleteComment(key, id, token) {
+    const { db, w, isEdit } = await this._ws(key), i = (w.comments || []).findIndex(c => c.id === id);
+    if (i < 0) throw new Error('Already deleted');
+    if (!isEdit && w.comments[i]._h !== await hashKey(token)) throw new Error('You can only delete your own comments');
+    const gone = w.comments[i].id; w.comments = w.comments.filter(c => c.id !== gone && c.parent_id !== gone); this._put(db);
+  }
+}
+
+/* ---- 2) Supabase adapter (plain fetch → PostgREST RPC; no SDK needed). Run the SQL in the header first. ---- */
+class SupabaseAdapter {
+  constructor(cfg) { this.url = cfg.url.replace(/\/$/, ''); this.anon = cfg.anonKey; this.label = 'Supabase — synced across devices, read-only enforced by the database'; }
+  async _rpc(fn, args) {
+    const r = await fetch(`${this.url}/rest/v1/rpc/${fn}`, {
+      method: 'POST',
+      // New-style publishable keys (sb_publishable_…) are NOT JWTs and go only in `apikey`.
+      // Legacy anon keys (eyJ…) are JWTs and are also sent as the Bearer token.
+      headers: { 'Content-Type': 'application/json', apikey: this.anon, ...(this.anon.startsWith('eyJ') ? { Authorization: `Bearer ${this.anon}` } : {}) },
+      body: JSON.stringify(args)
+    });
+    if (!r.ok) { let m = ''; try { m = (await r.json()).message || ''; } catch {} throw new Error(m || `Backend error ${r.status}`); }
+    const t = await r.text(); return t ? JSON.parse(t) : null;
+  }
+  async createWorkspace(editKey, shareKey, data) {
+    await this._rpc('create_workspace', { p_edit: editKey, p_share: shareKey, p_data: data }); return { version: 1 };
+  }
+  async loadByEditKey(k) {
+    const r = await this._rpc('load_by_edit_key', { p_key: k });
+    return r ? { data: r.data, shareKey: r.share_key, version: r.version } : null;
+  }
+  async loadByShareKey(k) {
+    const r = await this._rpc('load_by_share_key', { p_key: k });
+    return r ? { data: r.data, version: r.version } : null;
+  }
+  async save(editKey, data, baseVersion) {
+    const r = await this._rpc('save_by_edit_key', { p_key: editKey, p_data: data, p_base: baseVersion });
+    return r.ok ? { ok: true, version: r.version } : { ok: false, version: r.version, data: r.data };
+  }
+  async rotateShareKey(editKey, newShare) { await this._rpc('rotate_share_key', { p_edit: editKey, p_new_share: newShare }); }
+  async listComments(key) { const r = await this._rpc('list_comments', { p_key: key }); return (r || []).map(c => ({ ...c, created: Date.parse(c.created_at) })); }
+  async addComment(key, c, token) {
+    const r = await this._rpc('add_comment', { p_key: key, p_author: c.author, p_body: c.body, p_x: c.x, p_y: c.y, p_node: c.node_id || null, p_dx: c.dx ?? null, p_dy: c.dy ?? null, p_token: token, p_parent: c.parent_id || null });
+    return { ...r, created: Date.parse(r.created_at) };
+  }
+  async resolveComment(key, id, resolved, token) { await this._rpc('resolve_comment', { p_key: key, p_id: id, p_resolved: !!resolved, p_token: token }); }
+  async ping(key, client, name, x, y) { return (await this._rpc('ping_presence', { p_key: key, p_client: client, p_name: name, p_x: x, p_y: y })) || []; }
+  async addImage(editKey, b64) { return await this._rpc('add_image', { p_key: editKey, p_data: b64 }); }
+  async getImage(key, id) { const r = await this._rpc('get_image', { p_key: key, p_id: id }); return r && r.data ? r.data : null; }
+  async deleteComment(key, id, token) { await this._rpc('delete_comment', { p_key: key, p_id: id, p_token: token }); }
+  /* Optional realtime: use Supabase Realtime on `workspaces` is NOT possible with RLS-locked tables for anon;
+     keep the polling below, or add a Realtime broadcast channel keyed by the share key. */
+}
+
+/* ---- 3) Firebase stub. Firestore rules can't check "does the caller know the key" safely, so the secure
+        pattern is: lock Firestore (allow read, write: if false) and expose 5 HTTPS callable Cloud Functions
+        (create / loadByEditKey / loadByShareKey / save / rotateShareKey) that hash the key server-side. ---- */
+class FirebaseAdapter {
+  constructor(cfg) { this.cfg = cfg; this.label = 'Firebase (Cloud Functions)'; }
+  async _call(name, body) {
+    // TODO: POST `${this.cfg.functionsBaseUrl}/${name}` with JSON body; throw on non-2xx; return parsed JSON.
+    throw new Error('FirebaseAdapter not implemented yet — see the comments in the source.');
+  }
+  createWorkspace(e, s, d) { return this._call('createWorkspace', { e, s, d }); }
+  loadByEditKey(k) { return this._call('loadByEditKey', { k }); }
+  loadByShareKey(k) { return this._call('loadByShareKey', { k }); }
+  save(k, d, base) { return this._call('save', { k, d, base }); }
+  rotateShareKey(k, n) { return this._call('rotateShareKey', { k, n }); }
+  listComments(k) { return this._call('listComments', { k }); }
+  addComment(k, c, token) { return this._call('addComment', { k, c, token }); }
+  deleteComment(k, id, token) { return this._call('deleteComment', { k, id, token }); }
+  resolveComment(k, id, resolved, token) { return this._call('resolveComment', { k, id, resolved, token }); }
+  ping(k, client, name, x, y) { return this._call('ping', { k, client, name, x, y }); }
+  addImage(k, b64) { return this._call('addImage', { k, b64 }); }
+  getImage(k, id) { return this._call('getImage', { k, id }); }
+}
+
+function makeBackend() {
+  if (CONFIG.backend === 'supabase') {
+    if (/YOUR-PROJECT|YOUR_PUBLIC/.test(CONFIG.supabase.url + CONFIG.supabase.anonKey)) {
+      console.warn('[Idea Flow] Supabase credentials are placeholders — falling back to local demo storage.');
+      setTimeout(() => toast('Supabase credentials not set — using local demo storage'), 700);
+      return new LocalAdapter();
+    }
+    return new SupabaseAdapter(CONFIG.supabase);
+  }
+  if (CONFIG.backend === 'firebase') return new FirebaseAdapter(CONFIG.firebase);
+  return new LocalAdapter();
+}
+const backend = makeBackend();
+
+/* ===================== app state ===================== */
+let data = { version: 1, nodes: [], edges: [] };
+const ctx = { loaded: false, canEdit: false, editKey: null, shareKey: null, version: 0, base: null };  // base = last copy synced with the server
+const view = { x: 0, y: 0, k: 1 };
+const els = new Map();            // node id -> element
+const zOf = new Map();
+const sel = new Set();           // ids of multi-selected ideas
+let selectMode = false;          // toolbar "Select" toggle (touch-friendly alternative to holding Shift)
+let zTop = 10, selEdge = null, filter = 'all', saveTimer = null, dirty = false, pollTimer = null, editKeyShown = false;
+const REM_KEY = 'ideaflow.remember';
+
+const board = $('#board'), world = $('#world'), edgeLayer = $('#edgeLayer'), tmpEdge = $('#tmpEdge'), zoomLbl = $('#zoomLbl');
+const byId = id => data.nodes.find(n => n.id === id);
+
+/* ===================== project name ===================== */
+const projName = $('#projName');
+function syncName() {
+  if (document.activeElement !== projName) projName.value = data.name || '';
+  projName.readOnly = !ctx.canEdit;
+  document.title = (data.name ? data.name + ' · ' : '') + 'Idea Flow';
+  noteTabName();
+}
+projName.addEventListener('input', () => {
+  if (!ctx.canEdit) return;
+  data.name = projName.value.replace(/[\r\n]+/g, ' '); document.title = (data.name ? data.name + ' · ' : '') + 'Idea Flow'; noteTabName(); scheduleSave();
+});
+projName.addEventListener('keydown', e => { if (e.key === 'Enter') projName.blur(); });
+projName.addEventListener('blur', syncName);
+
+/* ===================== multi-select ===================== */
+function paintSel() {
+  for (const [id, el] of els) el.classList.toggle('selected', sel.has(id));
+  $('#selBar').hidden = sel.size === 0;
+  $('#selCount').textContent = sel.size + (sel.size === 1 ? ' idea selected' : ' ideas selected');
+}
+function clearSel() { if (sel.size) { sel.clear(); paintSel(); } }
+function pruneSel() { for (const id of [...sel]) if (!byId(id)) sel.delete(id); paintSel(); }
+function deleteSelected() {
+  if (!ctx.canEdit || !sel.size) return;
+  const n = sel.size;
+  if (!confirm(`Delete ${n} selected idea${n > 1 ? 's' : ''} and their connections?`)) return;
+  for (const id of [...sel]) removeNode(id);
+  sel.clear(); paintSel();
+}
+function startMarquee(e) {                               // drag a box on the empty canvas to select what it touches
+  const box = $('#marquee'), additive = e.shiftKey || e.ctrlKey || e.metaKey || selectMode, base = new Set(additive ? sel : []);
+  const x0 = e.clientX, y0 = e.clientY; let moved = false;
+  board.setPointerCapture(e.pointerId);
+  const mv = ev => {
+    if (!moved && Math.hypot(ev.clientX - x0, ev.clientY - y0) < 4) return;
+    moved = true; box.hidden = false;
+    const L = Math.min(x0, ev.clientX), T = Math.min(y0, ev.clientY), R = Math.max(x0, ev.clientX), B = Math.max(y0, ev.clientY);
+    box.style.cssText = `left:${L}px;top:${T}px;width:${R - L}px;height:${B - T}px`;
+    sel.clear(); base.forEach(id => sel.add(id));
+    for (const [id, el] of els) { const r = el.getBoundingClientRect(); if (r.right >= L && r.left <= R && r.bottom >= T && r.top <= B) sel.add(id); }
+    paintSel();
+  };
+  const up = () => {
+    board.removeEventListener('pointermove', mv); board.removeEventListener('pointerup', up); board.removeEventListener('pointercancel', up);
+    box.hidden = true; if (!moved && !additive) clearSel();
+  };
+  board.addEventListener('pointermove', mv); board.addEventListener('pointerup', up); board.addEventListener('pointercancel', up);
+}
+
+/* ===================== toast / clipboard / backdrop ===================== */
+let toastT;
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2400);
+}
+async function copyText(txt) {
+  try { await navigator.clipboard.writeText(txt); }
+  catch {
+    const ta = h('textarea', { style: 'position:fixed;opacity:0' }); ta.value = txt; document.body.append(ta); ta.select();
+    try { document.execCommand('copy'); } catch {} ta.remove();
+  }
+  toast('Copied ✓');
+}
+(function buildBackdrop() {
+  const bg = $('#bg');
+  for (let i = 0; i < 16; i++) {
+    const s = document.createElement('span'), size = 40 + Math.random() * 150;
+    s.className = 'bubble';
+    s.style.cssText = `width:${size}px;height:${size}px;left:${Math.random() * 100}%;opacity:${0.35 + Math.random() * 0.5};` +
+      `--dx:${(Math.random() - 0.5) * 160}px;animation-duration:${22 + Math.random() * 30}s;animation-delay:${-Math.random() * 40}s`;
+    bg.append(s);
+  }
+})();
+setTimeout(() => $('#hint').classList.add('gone'), 16000);
+
+/* ===================== view / pan / zoom ===================== */
+function applyView() {
+  world.style.transform = `translate(${view.x}px,${view.y}px) scale(${view.k})`; world.style.setProperty('--k', view.k);   // --k keeps comment pins a constant size
+  const s = 28 * view.k; board.style.backgroundSize = `${s}px ${s}px`; board.style.backgroundPosition = `${view.x}px ${view.y}px`;
+  zoomLbl.textContent = Math.round(view.k * 100) + '%';
+}
+function worldPoint(e) { const r = board.getBoundingClientRect(); return { x: (e.clientX - r.left - view.x) / view.k, y: (e.clientY - r.top - view.y) / view.k }; }
+function zoomAt(cx, cy, f) {
+  const r = board.getBoundingClientRect(), px = cx - r.left, py = cy - r.top, k0 = view.k, k1 = clamp(k0 * f, 0.25, 2.2);
+  view.x = px - (px - view.x) * (k1 / k0); view.y = py - (py - view.y) * (k1 / k0); view.k = k1; applyView();
+}
+function fitView() {
+  const r = board.getBoundingClientRect();
+  if (!data.nodes.length) { view.k = 1; view.x = r.width / 2; view.y = r.height / 2; applyView(); return; }
+  let x1 = 1e9, y1 = 1e9, x2 = -1e9, y2 = -1e9;
+  for (const n of data.nodes) { const e = els.get(n.id), w = e ? e.offsetWidth : 330, hh = e ? e.offsetHeight : 120; x1 = Math.min(x1, n.x); y1 = Math.min(y1, n.y); x2 = Math.max(x2, n.x + w); y2 = Math.max(y2, n.y + hh); }
+  const top = $('#toolbar').offsetHeight + 28, pad = 50, bw = Math.max(1, x2 - x1), bh = Math.max(1, y2 - y1);
+  view.k = clamp(Math.min((r.width - pad * 2) / bw, (r.height - top - pad) / bh), 0.3, 1.1);
+  view.x = r.width / 2 - ((x1 + x2) / 2) * view.k;
+  view.y = top + (r.height - top - 30) / 2 - ((y1 + y2) / 2) * view.k;
+  applyView();
+}
+
+/* pan + pinch (board background; in read-only mode also from nodes) */
+const pts = new Map(); let pan = null, pinch = null, lpTimer = 0, tweenRaf = 0;
+board.addEventListener('pointerdown', e => {
+  if (e.target.closest('.e-hit,.edge-del')) return;
+  if (e.target.closest('input,textarea,button,select,.port,.adder-in,.grip,.pin,.n-img')) return;
+  cancelAnimationFrame(tweenRaf);
+  if (e.target.closest('.node') && ctx.canEdit) return;
+  if (e.pointerType === 'mouse' && e.button !== 0 && e.button !== 1) return;
+  if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
+  if (ctx.canEdit && pts.size === 0 && (e.shiftKey || selectMode)) { startMarquee(e); return; }
+  pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  board.setPointerCapture(e.pointerId);
+  if (pts.size === 1) { pan = { sx: e.clientX, sy: e.clientY, ox: view.x, oy: view.y, moved: false };
+    if (e.pointerType === 'touch' && ctx.loaded) { const tx = e.clientX, ty = e.clientY, tg = e.target; clearTimeout(lpTimer); lpTimer = setTimeout(() => { if (pan && !pan.moved && pts.size === 1) openComposer(tx, ty, tg); }, 650); }   /* long-press = comment */
+    board.classList.add('panning'); if (selEdge) { selEdge = null; drawEdges(); } }
+  else if (pts.size === 2) {
+    pan = null; const [a, b] = [...pts.values()], r = board.getBoundingClientRect();
+    pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, k: view.k, wx: ((a.x + b.x) / 2 - r.left - view.x) / view.k, wy: ((a.y + b.y) / 2 - r.top - view.y) / view.k };
+  }
+});
+board.addEventListener('pointermove', e => {
+  if (!pts.has(e.pointerId)) return;
+  pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (pinch && pts.size >= 2) {
+    const [a, b] = [...pts.values()], r = board.getBoundingClientRect();
+    const k1 = clamp(pinch.k * (Math.hypot(a.x - b.x, a.y - b.y) / pinch.d), 0.25, 2.2);
+    view.k = k1; view.x = (a.x + b.x) / 2 - r.left - pinch.wx * k1; view.y = (a.y + b.y) / 2 - r.top - pinch.wy * k1; applyView();
+  } else if (pan) {
+    if (Math.hypot(e.clientX - pan.sx, e.clientY - pan.sy) > 4) pan.moved = true;
+    view.x = pan.ox + (e.clientX - pan.sx); view.y = pan.oy + (e.clientY - pan.sy); applyView();
+  }
+});
+const endPtr = e => {
+  if (!pts.has(e.pointerId)) return;
+  pts.delete(e.pointerId); clearTimeout(lpTimer); if (pts.size < 2) pinch = null;
+  if (pts.size === 0) { if (pan && !pan.moved) clearSel(); pan = null; board.classList.remove('panning'); }
+  else if (pts.size === 1 && !pan) { const p = [...pts.values()][0]; pan = { sx: p.x, sy: p.y, ox: view.x, oy: view.y, moved: true }; }
+};
+board.addEventListener('pointerup', endPtr); board.addEventListener('pointercancel', endPtr);
+board.addEventListener('wheel', e => {
+  e.preventDefault(); cancelAnimationFrame(tweenRaf);
+  const dy = e.deltaY * (e.deltaMode === 1 ? 33 : 1);
+  zoomAt(e.clientX, e.clientY, Math.exp(-dy * (e.ctrlKey ? 0.01 : 0.0016)));
+}, { passive: false });
+board.addEventListener('scroll', () => { board.scrollTop = 0; board.scrollLeft = 0; }); // stop focus() from scrolling the canvas
+board.addEventListener('dblclick', e => {
+  if (!ctx.canEdit || e.target.closest('.node,.edge,.edge-del')) return;
+  addNode(worldPoint(e));
+});
+$('#btnZoomIn').onclick = () => zoomAt(innerWidth / 2, innerHeight / 2, 1.2);
+$('#btnZoomOut').onclick = () => zoomAt(innerWidth / 2, innerHeight / 2, 1 / 1.2);
+$('#btnFit').onclick = fitView;
+
+/* ===================== edges ===================== */
+function bez(x1, y1, x2, y2) { const dx = Math.max(60, Math.abs(x2 - x1) * 0.5); return `M${x1},${y1} C${x1 + dx},${y1} ${x2 - dx},${y2} ${x2},${y2}`; }
+function drawEdges() {
+  edgeLayer.textContent = '';
+  for (const ed of data.edges) {
+    const A = byId(ed.from), B = byId(ed.to), ea = els.get(ed.from), eb = els.get(ed.to);
+    if (!A || !B || !ea || !eb) continue;
+    const x1 = A.x + ea.offsetWidth + 4, y1 = A.y + PORT_Y, x2 = B.x - 11, y2 = B.y + PORT_Y, d = bez(x1, y1, x2, y2), sel = selEdge === ed.id;
+    const g = svgEl('g', { class: 'edge' + (sel ? ' sel' : ''), 'data-id': ed.id });
+    const hit = svgEl('path', { class: 'e-hit', d });
+    hit.addEventListener('pointerdown', e => e.stopPropagation());
+    hit.addEventListener('click', e => { if (!ctx.canEdit) return; e.stopPropagation(); selEdge = sel ? null : ed.id; drawEdges(); });
+    g.append(svgEl('path', { class: 'e-glow', d }), svgEl('path', { class: 'e-line', d, 'marker-end': sel ? 'url(#arrowSel)' : 'url(#arrow)' }), svgEl('path', { class: 'e-flow', d }), hit);
+    if (sel && ctx.canEdit) {
+      const del = svgEl('g', { class: 'edge-del', transform: `translate(${(x1 + x2) / 2},${(y1 + y2) / 2})` });
+      del.append(svgEl('circle', { r: 12 }), svgEl('text', {}));
+      del.lastChild.textContent = '✕';
+      del.addEventListener('pointerdown', e => e.stopPropagation());
+      del.addEventListener('click', e => { e.stopPropagation(); removeEdge(ed.id); });
+      g.append(del);
+    }
+    edgeLayer.append(g);
+  }
+  placePins();                                           // comment pins follow the ideas they are attached to
+}
+let edgeRaf = 0;
+function drawEdgesSoon() { if (edgeRaf) return; edgeRaf = requestAnimationFrame(() => { edgeRaf = 0; drawEdges(); }); }
+const resizeObs = new ResizeObserver(entries => {
+  for (const en of entries) {                            // width changed → text wraps differently → re-measure the textareas
+    const el = en.target, w = Math.round(en.contentRect.width);
+    if (el._lw !== w) { el._lw = w; autosizeAll(el); }
+  }
+  drawEdgesSoon();
+});
+
+function addEdge(from, to) {
+  if (!ctx.canEdit || from === to) return;
+  if (data.edges.some(e => (e.from === from && e.to === to) || (e.from === to && e.to === from))) { toast('Those ideas are already connected'); return; }
+  data.edges.push({ id: uid(), from, to }); drawEdges(); refreshMains(); scheduleSave();
+}
+function removeEdge(id) {
+  if (!ctx.canEdit) return;
+  data.edges = data.edges.filter(e => e.id !== id); if (selEdge === id) selEdge = null; drawEdges(); refreshMains(); scheduleSave();
+}
+
+/* drag-to-connect from a port */
+function startLink(e, nid, dir) {
+  if (!ctx.canEdit) return;
+  e.preventDefault(); e.stopPropagation();
+  const n = byId(nid), el = els.get(nid);
+  const anchor = dir === 'out' ? { x: n.x + el.offsetWidth, y: n.y + PORT_Y } : { x: n.x, y: n.y + PORT_Y };
+  let target = null;
+  const mark = t => { if (target && target !== t) target.classList.remove('link-target'); target = t; if (t) t.classList.add('link-target'); };
+  const pick = ev => { const t = document.elementFromPoint(ev.clientX, ev.clientY); const nd = t && t.closest ? t.closest('.node') : null; return nd && nd.dataset.id !== nid ? nd : null; };
+  const move = ev => {
+    const p = worldPoint(ev), [a, b] = dir === 'out' ? [anchor, p] : [p, anchor];
+    tmpEdge.setAttribute('d', bez(a.x, a.y, b.x, b.y)); tmpEdge.style.display = 'block'; mark(pick(ev));
+  };
+  const cleanup = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', cancel); tmpEdge.style.display = 'none'; mark(null); };
+  const up = ev => { const t = pick(ev); cleanup(); if (t) (dir === 'out' ? addEdge(nid, t.dataset.id) : addEdge(t.dataset.id, nid)); };
+  const cancel = () => cleanup();
+  window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', cancel);
+  move(e);
+}
+
+/* ===================== node rendering ===================== */
+function armDelete(btn, fn) {
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    if (btn.classList.contains('armed')) { clearTimeout(btn._t); fn(); return; }
+    btn.classList.add('armed'); btn.dataset.o = btn.textContent; btn.textContent = 'Sure?';
+    btn._t = setTimeout(() => { btn.classList.remove('armed'); btn.textContent = btn.dataset.o; }, 2500);
+  });
+}
+function countSubs(arr, acc = { total: 0, done: 0 }) { for (const s of arr) { acc.total++; if (s.status === 'done') acc.done++; countSubs(s.children, acc); } return acc; }
+/* MAIN ideas: the progress of every idea connected to a main idea (arrows in OR out) is added to it.
+   START and END ideas — and other MAIN ideas — are "stopping blocks": the search for connected ideas never crosses them and never
+   counts them, so an End idea can't leak into a main idea, and neighbouring main ideas stay separate. Ideas that are connected to each
+   other through plain ideas are followed (A–B–C all count towards a main idea attached to A). */
+function mainScope(n) {
+  const adj = new Map(), link = (a, b) => { if (!adj.has(a)) adj.set(a, []); adj.get(a).push(b); };
+  for (const e of data.edges) { link(e.from, e.to); link(e.to, e.from); }
+  const seen = new Set([n.id]), out = [], q = [n.id];
+  while (q.length) for (const o of adj.get(q.shift()) || []) {
+    if (seen.has(o)) continue; seen.add(o);
+    const m = byId(o); if (!m || m.role === 'start' || m.role === 'end' || m.role === 'main') continue;   // stopping block
+    out.push(m); q.push(o);
+  }
+  return out;
+}
+function fillMeta(n, el) {
+  if (!el) return;
+  const group = n.role === 'main' ? mainScope(n) : [], c = countSubs(n.subs);
+  for (const g of group) countSubs(g.subs, c);
+  const pct = c.total ? Math.round((c.done / c.total) * 100) : (n.status === 'done' ? 100 : 0);
+  el.querySelector('.prog i').style.width = pct + '%';
+  el.querySelector('.prog').classList.toggle('agg', n.role === 'main');
+  el.querySelector('.pcount').textContent = c.total ? `${n.role === 'main' ? '⛓ ' : ''}${c.done}/${c.total}` : '–';
+  el.querySelector('.prog').title = !c.total ? 'No sub-ideas yet' : n.role === 'main'
+    ? `Main idea: ${c.done} of ${c.total} sub-ideas done — this idea plus ${group.length} connected idea${group.length === 1 ? '' : 's'}` + (group.length ? ' (' + group.map(g => g.title || 'Untitled').join(', ') + ')' : '')
+    : `${c.done} of ${c.total} sub-ideas done`;
+}
+const refreshMains = () => { for (const m of data.nodes) if (m.role === 'main') fillMeta(m, els.get(m.id)); };
+const refreshMeta = n => { fillMeta(n, els.get(n.id)); refreshMains(); };
+const newSub = text => ({ id: uid(), text, status: 'idea', star: false, collapsed: false, imgs: [], children: [] });
+
+/* picture strip for a sub-idea (owner = the sub-idea) or, for pictures added before this change, for a whole idea (owner = the idea; remove-only) */
+function imgStrip(owner, n, kind) {
+  const box = h('div', { class: kind === 'sub' ? 's-imgs' : 'n-imgs' });
+  const draw = () => {
+    box.textContent = '';
+    for (const id of owner.imgs) {
+      const th = h('div', { class: 'n-img loading' }), im = h('img', { alt: 'Attached picture', draggable: false }); th.append(im);
+      Promise.resolve(getImg(id)).then(src => { if (!box.contains(th)) return; th.classList.remove('loading'); if (src) im.src = src; else { th.classList.add('bad'); th.title = 'Picture unavailable — click to retry'; } });
+      th.addEventListener('click', e => { if (e.target.closest('.n-img-x')) return; if (th.classList.contains('bad')) { draw(); return; } openLightbox(im.src); });
+      if (ctx.canEdit) {
+        const x = h('button', { class: 'n-img-x', 'aria-label': 'Remove picture', title: 'Remove picture', text: '✕' });
+        x.addEventListener('click', e => { e.stopPropagation(); owner.imgs = owner.imgs.filter(q => q !== id); scheduleSave(); draw(); }); th.append(x);
+      }
+      box.append(th);
+    }
+  };
+  draw(); return box;
+}
+function findSub(arr, id) { for (const s of arr) { if (s.id === id) return s; const r = findSub(s.children, id); if (r) return r; } return null; }
+
+function subItem(n, s, parentArr) {
+  const li = h('li', { class: 'sub', 'data-sid': s.id });
+  const kidsUl = h('ul', { class: 'subs kids' + (s.collapsed ? ' hidden' : '') });
+  for (const c of s.children) kidsUl.append(subItem(n, c, s.children));
+  if (!s.children.length) kidsUl.classList.add('hidden');
+
+  const txt = h('textarea', { class: 's-text' + (s.status === 'done' ? ' done' : ''), rows: 1, placeholder: 'Sub-idea…', maxlength: 300, spellcheck: 'false', 'aria-label': 'Sub-idea', readonly: !ctx.canEdit });
+  txt.value = s.text;
+  txt.addEventListener('input', () => {
+    if (/[\r\n]/.test(txt.value)) txt.value = txt.value.replace(/[\r\n]+/g, ' ');   // Enter makes a new sub-idea, never a line break
+    s.text = txt.value; autosize(txt); scheduleSave();
+  });
+  txt.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && ctx.canEdit) {
+      e.preventDefault(); const c = newSub(''); parentArr.splice(parentArr.indexOf(s) + 1, 0, c); scheduleSave(); rerender(n, { sid: c.id });
+    }
+  });
+  const hasKids = s.children.length > 0;
+  const chev = h('button', { class: 'chev' + (hasKids ? '' : ' ghost') + (s.collapsed ? ' closed' : ''), title: 'Expand / collapse', 'aria-label': 'Expand or collapse', text: '▾' });
+  chev.addEventListener('click', () => { if (!s.children.length) return; s.collapsed = !s.collapsed; chev.classList.toggle('closed', s.collapsed); kidsUl.classList.toggle('hidden', s.collapsed); if (!s.collapsed) autosizeAll(kidsUl); scheduleSave(); });
+  const bub = h('button', { class: 'sbub st-' + s.status, title: LABEL[s.status] + ' — click to change', 'aria-label': 'Status: ' + LABEL[s.status] });
+  bub.addEventListener('click', () => {
+    if (!ctx.canEdit) return; s.status = nextStatus(s.status);
+    bub.className = 'sbub st-' + s.status; bub.title = LABEL[s.status] + ' — click to change'; bub.setAttribute('aria-label', 'Status: ' + LABEL[s.status]);
+    txt.classList.toggle('done', s.status === 'done'); refreshMeta(n); applyFilter(); scheduleSave();
+  });
+  const star = h('button', { class: 'mini star-btn' + (s.star ? ' on' : ''), title: 'Star', 'aria-label': 'Star', text: s.star ? '★' : '☆' });
+  star.addEventListener('click', () => { if (!ctx.canEdit) return; s.star = !s.star; star.classList.toggle('on', s.star); star.textContent = s.star ? '★' : '☆'; row.classList.toggle('starred', s.star); autosize(txt); applyFilter(); scheduleSave(); });
+  const add = h('button', { class: 'mini editonly', title: 'Add nested sub-idea', 'aria-label': 'Add nested sub-idea', text: '＋' });
+  add.addEventListener('click', () => { if (!ctx.canEdit) return; const c = newSub(''); s.children.push(c); s.collapsed = false; scheduleSave(); rerender(n, { sid: c.id }); });
+  const del = h('button', { class: 'mini danger editonly', title: 'Delete', 'aria-label': 'Delete sub-idea', text: '✕' });
+  const doDelete = () => { if (!ctx.canEdit) return; const i = parentArr.indexOf(s); if (i >= 0) parentArr.splice(i, 1); scheduleSave(); rerender(n); };
+  if (s.children.length) armDelete(del, doDelete); else del.addEventListener('click', doDelete);
+
+  const pic = h('button', { class: 'mini editonly', title: 'Add a picture to this sub-idea (or drop / paste one onto it)', 'aria-label': 'Add picture', text: '🖼' });
+  pic.addEventListener('click', () => { if (ctx.canEdit) pickImages(n, s.id); });
+  const row = h('div', { class: 'row' + (s.star ? ' starred' : '') }, chev, bub, txt, h('span', { class: 'acts' }, star, pic, add, del));
+  li.append(row, imgStrip(s, n, 'sub'), kidsUl);
+  return li;
+}
+
+const todayStr = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+function paintDue(el, n) {
+  el.classList.remove('overdue', 'soon', 'fin'); if (!n.due) return;
+  if (n.status === 'done') { el.classList.add('fin'); return; }
+  const t = todayStr(); if (n.due < t) { el.classList.add('overdue'); el.title = 'Overdue'; return; }
+  const dd = (new Date(n.due) - new Date(t)) / 864e5; if (dd <= 2) { el.classList.add('soon'); el.title = 'Due soon'; } else el.title = 'Due date';
+}
+function buildNode(n, animate, idx = 0) {
+  const el = h('div', { class: 'node' + (animate ? ' enter' : '') + (n.star ? ' starred' : '') + (n.collapsed ? ' collapsed' : '') + (sel.has(n.id) ? ' selected' : ''), 'data-id': n.id });
+  el.style.cssText = `left:${n.x}px;top:${n.y}px;width:${n.w}px;--h:${HUES[n.hue % HUES.length]}`;
+  if (animate) el.style.animationDelay = (idx * 70) + 'ms';
+  if (zOf.has(n.id)) el.style.zIndex = zOf.get(n.id);
+
+  const pIn = h('span', { class: 'port in', title: 'Drag to connect' }), pOut = h('span', { class: 'port out', title: 'Drag to connect' });
+  pIn.addEventListener('pointerdown', e => startLink(e, n.id, 'in'));
+  pOut.addEventListener('pointerdown', e => startLink(e, n.id, 'out'));
+
+  const hue = h('button', { class: 'hue-btn editonly', title: 'Change colour', 'aria-label': 'Change colour' });
+  hue.addEventListener('click', () => { n.hue = (n.hue + 1) % HUES.length; el.style.setProperty('--h', HUES[n.hue]); scheduleSave(); });
+  const title = h('textarea', { class: 'n-title', rows: 1, placeholder: 'Untitled idea', maxlength: 120, spellcheck: 'false', 'aria-label': 'Idea title', readonly: !ctx.canEdit });
+  title.value = n.title;
+  title.addEventListener('input', () => {
+    if (/[\r\n]/.test(title.value)) title.value = title.value.replace(/[\r\n]+/g, ' ');
+    n.title = title.value; autosize(title); scheduleSave();
+  });
+  title.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); title.blur(); } });
+  const star = h('button', { class: 'mini star-btn' + (n.star ? ' on' : ''), title: 'Star', 'aria-label': 'Star idea', text: n.star ? '★' : '☆' });
+  star.addEventListener('click', () => { if (!ctx.canEdit) return; n.star = !n.star; star.classList.toggle('on', n.star); star.textContent = n.star ? '★' : '☆'; el.classList.toggle('starred', n.star); applyFilter(); scheduleSave(); });
+  const del = h('button', { class: 'mini danger editonly', title: 'Delete idea', 'aria-label': 'Delete idea', text: '✕' });
+  armDelete(del, () => removeNode(n.id));
+  const head = h('div', { class: 'n-head' }, pIn, title, hue, star, del, pOut);
+
+  const pill = h('button', { class: 'pill st-' + n.status, title: 'Click to change status', text: LABEL[n.status] });
+  pill.addEventListener('click', () => { if (!ctx.canEdit) return; n.status = nextStatus(n.status); pill.className = 'pill st-' + n.status; pill.textContent = LABEL[n.status]; refreshMeta(n); { const d = el.querySelector('.due-in'); if (d) paintDue(d, n); } applyFilter(); scheduleSave(); });
+  const chevBtn = h('button', { class: 'chev-btn', title: 'Collapse / expand sub-ideas', 'aria-label': 'Collapse or expand', text: '▾' });
+  chevBtn.addEventListener('click', () => { n.collapsed = !n.collapsed; el.classList.toggle('collapsed', n.collapsed); scheduleSave(); });
+  const meta = h('div', { class: 'n-meta' }, pill, h('div', { class: 'prog' }, h('i')), h('span', { class: 'pcount' }), chevBtn);
+
+  const info = h('div', { class: 'n-info' });
+  const chipHue = t => { let x = 0; for (const c of t.toLowerCase()) x = (x * 31 + c.charCodeAt(0)) % 360; return x; };
+  const ROLE_UI = { main: ['★ Main', 45, 'Main idea — progress of every connected idea is added to it'], start: ['▶ Start', 145, 'Start — a stopping block: nothing past it is counted into a main idea'], end: ['■ End', 350, 'End — a stopping block: it is never counted into a main idea'] };
+  const paintRole = () => { for (const r of ['main', 'start', 'end']) el.classList.toggle('role-' + r, n.role === r); };
+  const drawInfo = () => {
+    info.textContent = '';
+    if (n.role || ctx.canEdit) {
+      const ui = ROLE_UI[n.role], rc = h('span', { class: 'chip role-chip' + (n.role ? '' : ' none'), style: `--c:${ui ? ui[1] : 220}`, role: ctx.canEdit ? 'button' : null, tabindex: ctx.canEdit ? '0' : null,
+        title: ctx.canEdit ? (ui ? ui[2] + ' — click to change (Main → Start → End → none)' : 'Give this idea a role: Main, Start or End') : ui[2] }, ui ? ui[0] : '◇ role');
+      const next = () => { if (!ctx.canEdit) return; n.role = ROLES[(ROLES.indexOf(n.role) % ROLES.length) + 1] || ''; paintRole(); drawInfo(); fillMeta(n, el); refreshMains(); scheduleSave(); };
+      rc.addEventListener('click', next); rc.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); next(); } });
+      info.append(rc);
+    }
+    for (const t of n.tags) {
+      const c = h('span', { class: 'chip', title: 'Find ideas tagged ' + t, style: `--c:${chipHue(t)}` }, '#' + t);
+      c.addEventListener('click', ev => { if (ev.target.tagName === 'B') return; $('#search').value = '#' + t; runSearch(); });
+      const x = h('b', { title: 'Remove tag', text: '×' });
+      x.addEventListener('click', () => { if (!ctx.canEdit) return; n.tags = n.tags.filter(q => q !== t); scheduleSave(); drawInfo(); runSearch(true); });
+      c.append(x); info.append(c);
+    }
+    if (ctx.canEdit && n.tags.length < 8) {
+      const ti = h('input', { class: 'tag-in', placeholder: '＋ tag', maxlength: 24, 'aria-label': 'Add tag' });
+      ti.addEventListener('keydown', ev => {
+        if ((ev.key === 'Enter' || ev.key === ',') && ti.value.trim()) {
+          ev.preventDefault(); const v = cleanTags([ti.value])[0];
+          if (v && !n.tags.some(q => q.toLowerCase() === v.toLowerCase())) { n.tags.push(v); scheduleSave(); }
+          drawInfo(); const nt = info.querySelector('.tag-in'); if (nt) nt.focus({ preventScroll: true }); runSearch(true);
+        }
+      });
+      info.append(ti);
+    }
+    const due = h('input', { class: 'due-in' + (n.due ? '' : ' empty'), type: 'date', title: 'Due date', 'aria-label': 'Due date', disabled: !ctx.canEdit });
+    due.value = n.due; paintDue(due, n);
+    due.addEventListener('change', () => { n.due = /^\d{4}-\d{2}-\d{2}$/.test(due.value) ? due.value : ''; due.classList.toggle('empty', !n.due); paintDue(due, n); scheduleSave(); });
+    const own = h('input', { class: 'own-in', placeholder: '👤 owner', maxlength: 40, title: 'Who is on this?', 'aria-label': 'Owner', readonly: !ctx.canEdit, spellcheck: 'false' });
+    own.value = n.owner;
+    own.addEventListener('input', () => { n.owner = own.value.replace(/[\r\n]+/g, ' '); scheduleSave(); });
+    own.addEventListener('keydown', ev => { if (ev.key === 'Enter') own.blur(); });
+    info.append(own, due);
+  };
+  paintRole(); drawInfo();
+  const list = h('ul', { class: 'subs' });
+  for (const s of n.subs) list.append(subItem(n, s, n.subs));
+  const adder = h('input', { class: 'adder-in editonly', placeholder: '＋ Add a sub-idea…  (Enter)', maxlength: 300, 'aria-label': 'Add sub-idea' });
+  adder.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && adder.value.trim() && ctx.canEdit) { e.preventDefault(); n.subs.push(newSub(adder.value.trim())); scheduleSave(); rerender(n, { adder: true }); }
+  });
+  const body = h('div', { class: 'n-body' }, h('div', { class: 'n-body-in' }, h('div', { class: 'pad' }, list, adder)));
+  const grip = h('span', { class: 'grip editonly', title: 'Drag to resize' });
+  grip.addEventListener('pointerdown', e => {            // resize: drag the bottom-right corner (height follows the content)
+    if (!ctx.canEdit) return;
+    e.preventDefault(); e.stopPropagation(); grip.setPointerCapture(e.pointerId); dragCount++;
+    const sx = e.clientX, w0 = n.w; let moved = false;
+    const mv = ev => { moved = true; n.w = Math.round(clamp(w0 + (ev.clientX - sx) / view.k, MIN_W, MAX_W)); el.style.width = n.w + 'px'; };
+    const upG = () => { grip.removeEventListener('pointermove', mv); grip.removeEventListener('pointerup', upG); grip.removeEventListener('pointercancel', upG); dragCount = Math.max(0, dragCount - 1); if (moved) scheduleSave(); };
+    grip.addEventListener('pointermove', mv); grip.addEventListener('pointerup', upG); grip.addEventListener('pointercancel', upG);
+  });
+  const imgBox = imgStrip(n, n, 'node');            // only shows pictures attached to the whole idea before pictures moved to sub-ideas
+  el.append(head, meta, info, imgBox, body, grip);
+  fillMeta(n, el);
+
+  /* drag the node (edit mode). Shift/Ctrl/Cmd-click (or the Select button) adds it to the selection; dragging any
+     selected idea moves the whole selection. In read-only mode the board handler pans instead. */
+  el.addEventListener('pointerdown', e => {
+    if (!ctx.canEdit) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (e.target.closest('input,textarea,button,.port,.adder-in,.grip,.n-img,.chip')) return;
+    e.preventDefault();
+    if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
+    const multi = e.shiftKey || e.ctrlKey || e.metaKey || selectMode;
+    let toggleOff = false;
+    if (multi) { if (sel.has(n.id)) toggleOff = true; else { sel.add(n.id); paintSel(); } }
+    else if (!sel.has(n.id)) clearSel();                 // plain drag of an unselected idea moves just that one
+    const group = (sel.has(n.id) ? [...sel].map(byId).filter(Boolean) : [n]).map(g => ({ g, el: els.get(g.id), x: g.x, y: g.y })).filter(o => o.el);
+    for (const o of group) { bringFront(o.el, o.g); o.el.classList.add('dragging'); }
+    const sx = e.clientX, sy = e.clientY; let moved = false;
+    el.setPointerCapture(e.pointerId); dragCount++;
+    const mv = ev => {
+      moved = true; const dx = (ev.clientX - sx) / view.k, dy = (ev.clientY - sy) / view.k;
+      for (const o of group) { o.g.x = Math.round(o.x + dx); o.g.y = Math.round(o.y + dy); o.el.style.left = o.g.x + 'px'; o.el.style.top = o.g.y + 'px'; }
+      drawEdgesSoon();
+    };
+    const upH = () => {
+      el.removeEventListener('pointermove', mv); el.removeEventListener('pointerup', upH); el.removeEventListener('pointercancel', upH);
+      for (const o of group) o.el.classList.remove('dragging');
+      dragCount = Math.max(0, dragCount - 1);
+      if (moved) scheduleSave(); else if (toggleOff) { sel.delete(n.id); paintSel(); }
+    };
+    el.addEventListener('pointermove', mv); el.addEventListener('pointerup', upH); el.addEventListener('pointercancel', upH);
+  });
+  return el;
+}
+function bringFront(el, n) { zOf.set(n.id, ++zTop); el.style.zIndex = zTop; }
+
+function mountNode(n, animate, idx = 0) {
+  const el = buildNode(n, animate, idx); world.append(el); els.set(n.id, el); resizeObs.observe(el); autosizeAll(el);
+}
+function rerender(n, focus) {
+  const old = els.get(n.id); if (!old) return;
+  const el = buildNode(n, false); old.replaceWith(el); els.set(n.id, el); resizeObs.unobserve(old); resizeObs.observe(el); autosizeAll(el);
+  applyFilter(); drawEdgesSoon(); refreshMains();
+  if (focus) {
+    let t = null;
+    if (focus.sid) t = el.querySelector(`[data-sid="${focus.sid}"] > .row .s-text`);
+    else if (focus.adder) t = el.querySelector('.adder-in');
+    else if (focus.title) t = el.querySelector('.n-title');
+    if (t) { t.focus({ preventScroll: true }); if (focus.title) t.select(); }
+  }
+}
+function renderAll() {
+  resizeObs.disconnect(); world.querySelectorAll('.node').forEach(e => e.remove()); els.clear();
+  data.nodes.forEach((n, i) => mountNode(n, true, i));
+  drawEdges(); applyFilter(); refreshMains();
+}
+function addNode(pos) {
+  if (!ctx.canEdit) return;
+  if (data.nodes.length >= 300) { toast('Node limit reached (300)'); return; }
+  const n = { id: uid(), x: Math.round(pos.x - DEFAULT_W / 2), y: Math.round(pos.y - PORT_Y), w: DEFAULT_W, title: 'New idea', status: 'idea', star: false, collapsed: false, hue: Math.floor(Math.random() * HUES.length), subs: [], role: '', tags: [], imgs: [], due: '', owner: '' };
+  data.nodes.push(n); zOf.set(n.id, ++zTop); mountNode(n, true); scheduleSave();
+  const t = els.get(n.id).querySelector('.n-title'); t.focus({ preventScroll: true }); t.select();
+}
+function removeNode(id) {
+  if (!ctx.canEdit) return;
+  data.nodes = data.nodes.filter(n => n.id !== id); data.edges = data.edges.filter(e => e.from !== id && e.to !== id);
+  const el = els.get(id); if (el) { resizeObs.unobserve(el); el.remove(); } els.delete(id); sel.delete(id); drawEdges(); refreshMains(); scheduleSave();
+}
+$('#btnAdd').onclick = () => {
+  const p = worldPoint({ clientX: innerWidth / 2, clientY: innerHeight / 2 }), o = (data.nodes.length % 5) * 26;
+  addNode({ x: p.x + o, y: p.y + o });
+};
+
+/* ===================== filter ===================== */
+function matches(n, f) {
+  if (f === 'all') return true;
+  const test = s => (f === 'star' ? s.star : s.status === f);
+  const any = arr => arr.some(s => test(s) || any(s.children));
+  return test(n) || any(n.subs);
+}
+let query = '';
+function qMatch(n, q) {
+  if (!q) return true;
+  if (q[0] === '#') { const t = q.slice(1); return !!t && n.tags.some(x => x.toLowerCase() === t || x.toLowerCase().startsWith(t)); }
+  const any = arr => arr.some(s => s.text.toLowerCase().includes(q) || any(s.children));
+  return n.title.toLowerCase().includes(q) || n.owner.toLowerCase().includes(q) || n.tags.some(x => x.toLowerCase().includes(q)) || any(n.subs);
+}
+function applyFilter() {
+  for (const n of data.nodes) {
+    const el = els.get(n.id); if (!el) continue;
+    el.classList.toggle('dim', !matches(n, filter));
+    el.classList.toggle('nomatch', !!query && !qMatch(n, query));
+    el.classList.toggle('hit', !!query && qMatch(n, query));
+  }
+}
+const searchIn = $('#search'), sres = $('#sres');
+function snippet(n, q) {
+  if (q[0] === '#') return n.tags.map(t => '#' + t).join(' ');
+  if (n.title.toLowerCase().includes(q)) return n.status;
+  const find = arr => { for (const s of arr) { if (s.text.toLowerCase().includes(q)) return s.text; const r = find(s.children); if (r) return r; } return ''; };
+  return find(n.subs) || (n.owner.toLowerCase().includes(q) ? '👤 ' + n.owner : n.tags.map(t => '#' + t).join(' '));
+}
+function runSearch(keep) {
+  query = searchIn.value.trim().toLowerCase();
+  applyFilter(); sres.textContent = '';
+  if (!query) { sres.hidden = true; return; }
+  const hits = data.nodes.filter(n => qMatch(n, query));
+  if (!hits.length) sres.append(h('div', { class: 'sr-none', text: 'No matches' }));
+  for (const n of hits.slice(0, 12)) {
+    const b = h('button', { class: 'sr' }, n.title || 'Untitled idea', h('small', { text: snippet(n, query) }));
+    b.addEventListener('click', () => flyToNode(n));
+    sres.append(b);
+  }
+  sres.hidden = false;
+}
+function flyToNode(n) {
+  const el = els.get(n.id), r = board.getBoundingClientRect(), k = clamp(Math.max(view.k, 0.8), 0.3, 1.6);
+  const w = el ? el.offsetWidth : n.w, hh = el ? el.offsetHeight : 120;
+  tweenView(r.width / 2 - (n.x + w / 2) * k, r.height / 2 + 30 - (n.y + hh / 2) * k, k);
+  if (el) { bringFront(el, n); el.classList.add('pulse'); setTimeout(() => el.classList.remove('pulse'), 1800); }
+}
+searchIn.addEventListener('input', () => runSearch());
+searchIn.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { searchIn.value = ''; runSearch(); searchIn.blur(); e.stopPropagation(); }
+  else if (e.key === 'Enter') { const n = data.nodes.find(x => qMatch(x, query)); if (n && query) { flyToNode(n); sres.hidden = true; } }
+});
+document.addEventListener('pointerdown', e => { if (!sres.hidden && !e.target.closest('#sres,#search')) sres.hidden = true; });
+searchIn.addEventListener('focus', () => { if (query) sres.hidden = false; });
+$('#filter').addEventListener('change', e => { filter = e.target.value; applyFilter(); });
+
+/* ===================== save / sync ===================== */
+const saveBadge = $('#saveBadge');
+function setSaveState(s, msg) {
+  saveBadge.hidden = !s; if (!s) return;
+  saveBadge.className = 'badge save-' + s;
+  saveBadge.textContent = { saved: 'Saved ✓', saving: 'Saving…', dirty: 'Unsaved changes', error: 'Save failed — retrying', live: 'Live view' }[s];
+  saveBadge.title = msg || '';
+}
+const serialize = () => clone({ version: 1, name: data.name || '', nodes: data.nodes, edges: data.edges });
+
+/* ---------- 3-way merge: base = last copy synced with the server, mine = what's on my screen, theirs = server copy ---------- */
+const J = JSON.stringify;
+const sig = d => JSON.stringify(d, (k, v) => (k === 'collapsed' ? undefined : v));   // "same content?" ignoring personal expand/collapse state
+function mergeList(b, m, t, mergeItem) {
+  const bm = new Map(b.map(x => [x.id, x])), mm = new Map(m.map(x => [x.id, x])), out = [], seen = new Set();
+  for (const ti of t) {                                  // start from THEIR order, so everyone converges on the same order
+    seen.add(ti.id);
+    const bi = bm.get(ti.id), mi = mm.get(ti.id);
+    if (!bi) out.push(mi ? mi : ti);                     // new from them (or same id on both sides: keep mine)
+    else if (!mi) { if (J(ti) !== J(bi)) out.push(ti); } // I deleted it: delete unless they edited it meanwhile
+    else out.push(mergeItem(bi, mi, ti));
+  }
+  for (const mi of m) {                                  // things only I have
+    if (seen.has(mi.id)) continue;
+    const bi = bm.get(mi.id);
+    if (!bi || J(mi) !== J(bi)) out.push(mi);            // I added it, or they deleted it but I edited it → keep
+  }
+  return out;
+}
+function mergeFields(fields, b, m, t) {
+  const o = {};
+  for (const f of fields) o[f] = J(m[f]) === J(b[f]) ? t[f] : m[f];   // I changed it → mine; otherwise → theirs
+  o.collapsed = m.collapsed;                             // expand/collapse is personal view state, never synced between people
+  return o;
+}
+const mergeSub = (b, m, t) => ({ id: m.id, ...mergeFields(['text', 'status', 'star', 'imgs'], b, m, t), children: mergeList(b.children, m.children, t.children, mergeSub) });
+const mergeNode = (b, m, t) => ({ id: m.id, ...mergeFields(['x', 'y', 'w', 'title', 'status', 'star', 'hue', 'role', 'tags', 'imgs', 'due', 'owner'], b, m, t), subs: mergeList(b.subs, m.subs, t.subs, mergeSub) });
+function merge3(base, mine, theirs) {
+  return sanitize({ version: 1, name: J(mine.name) === J(base.name) ? theirs.name : mine.name, nodes: mergeList(base.nodes, mine.nodes, theirs.nodes, mergeNode), edges: mergeList(base.edges, mine.edges, theirs.edges, (b, m) => m) });
+}
+
+/* ---------- apply a new data object to the screen without rebuilding everything ---------- */
+let dragCount = 0;                                       // >0 while someone is dragging a node: remote updates wait
+function rerenderKeep(n) {                               // re-render one node but keep the caret where the user was typing
+  const el = els.get(n.id), a = document.activeElement; let info = null;
+  if (el && a && el.contains(a)) {
+    const li = a.closest('[data-sid]');
+    info = { k: a.classList.contains('s-text') ? 's' : a.classList.contains('n-title') ? 't' : a.classList.contains('adder-in') ? 'a' : null,
+             sid: li && li.dataset.sid, s: a.selectionStart, e: a.selectionEnd, v: a.value };
+  }
+  rerender(n);
+  if (info && info.k) {
+    const ne = els.get(n.id);
+    const t = info.k === 's' ? ne.querySelector(`[data-sid="${info.sid}"] > .row .s-text`) : info.k === 't' ? ne.querySelector('.n-title') : ne.querySelector('.adder-in');
+    if (t) { if (info.k === 'a') t.value = info.v; t.focus({ preventScroll: true }); try { t.setSelectionRange(info.s, info.e); } catch {} }
+  }
+}
+function applyData(nd) {
+  const old = new Map(data.nodes.map(n => [n.id, n]));
+  const changed = [];
+  nd.nodes = nd.nodes.map(n => {                         // reuse unchanged node objects so their event handlers stay valid
+    const o = old.get(n.id);
+    if (o && J(o) === J(n)) return o;
+    changed.push(n); return n;
+  });
+  data = nd; syncName();
+  const keep = new Set(data.nodes.map(n => n.id));
+  for (const [id, el] of [...els]) if (!keep.has(id)) { resizeObs.unobserve(el); el.remove(); els.delete(id); }
+  for (const n of changed) {
+    if (!els.has(n.id)) { mountNode(n, true); continue; }
+    const el = els.get(n.id); el.style.left = n.x + 'px'; el.style.top = n.y + 'px';
+    rerenderKeep(n);
+  }
+  if (selEdge && !data.edges.some(e => e.id === selEdge)) selEdge = null;
+  pruneSel(); drawEdges(); applyFilter(); refreshMains();
+}
+
+/* ---------- save (with conflict handling) ---------- */
+let saving = false, syncing = false;
+function scheduleSave() {
+  if (!ctx.canEdit || !ctx.editKey) return;      // read-only sessions can never schedule a write
+  dirty = true; setSaveState('dirty'); clearTimeout(saveTimer); saveTimer = setTimeout(flushSave, 700);
+  clearTimeout(ckTimer); ckTimer = setTimeout(checkpoint, 600);
+}
+async function flushSave() {
+  if (!ctx.canEdit || !ctx.editKey || !dirty || saving) return;
+  clearTimeout(saveTimer); dirty = false; saving = true; setSaveState('saving');
+  const sent = serialize();
+  let next = null;                                       // ms until the next save attempt (null = nothing more to do)
+  try {
+    const r = await backend.save(ctx.editKey, sent, ctx.version);
+    if (r.ok) {
+      ctx.version = r.version; ctx.base = sent;
+      if (dirty) next = 300; else setSaveState('saved'); // edits arrived while saving → save them next
+    } else if (dragCount > 0) {                          // can't re-render mid-drag: put the changes back and retry after the drop
+      dirty = true; next = 400;
+    } else {                                             // a collaborator saved first → 3-way merge, show the result, save again
+      checkpoint();
+      const theirs = sanitize(r.data), merged = merge3(ctx.base, serialize(), theirs);
+      ctx.base = theirs; ctx.version = r.version;
+      if (J(merged) !== J(serialize())) applyData(merged);
+      lastSnap = serialize();
+      if (sig(merged) !== sig(theirs)) { dirty = true; next = 0; } else setSaveState('saved');
+    }
+  } catch (err) { dirty = true; setSaveState('error', err.message); next = 4000; }
+  finally { saving = false; if (next !== null) { clearTimeout(saveTimer); saveTimer = setTimeout(flushSave, next); } }
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) flushSave(); else { pollOnce(); pollComments(); } });
+addEventListener('pagehide', () => { flushSave(); });
+
+/* ---------- polling: editors AND viewers pick up other people's changes ---------- */
+async function pollOnce() {
+  if (!ctx.loaded || document.hidden || syncing || saving || dragCount > 0) return;
+  syncing = true;
+  try {
+    if (ctx.canEdit) {
+      if (dirty) return;                                 // pending local edits: the next save will merge
+      const r = await backend.loadByEditKey(ctx.editKey);
+      if (!r || dirty || saving || dragCount > 0 || r.version === ctx.version) return;
+      checkpoint();
+      const theirs = sanitize(r.data), mine = serialize(), merged = merge3(ctx.base, mine, theirs);
+      ctx.base = theirs; ctx.version = r.version; ctx.shareKey = r.shareKey;
+      if (J(merged) !== J(mine)) { applyData(merged); lastSnap = serialize(); toast('Synced changes from a collaborator'); }
+      if (sig(merged) !== sig(theirs)) scheduleSave();   // I still have changes the server doesn't
+    } else if (ctx.shareKey) {
+      const r = await backend.loadByShareKey(ctx.shareKey);
+      if (!r) { toast('This share link was turned off by the owner'); stopPolling(); return; }
+      if (r.version !== ctx.version) { ctx.version = r.version; applyData(sanitize(r.data)); toast('Updated by the owner'); }
+    }
+  } catch { /* offline — try again next tick */ }
+  finally { syncing = false; }
+}
+function startPolling() { stopPolling(); pollTimer = setInterval(() => { pollOnce(); pollComments(); pingPresence(); }, CONFIG.pollMs); }
+function stopPolling() { clearInterval(pollTimer); pollTimer = null; }
+
+/* ===================== sessions ===================== */
+function setModeUI() {
+  const b = $('#modeBadge');
+  document.body.classList.toggle('ro', !ctx.canEdit); syncName();
+  if (!ctx.canEdit) { selectMode = false; $('#btnSelect').classList.remove('on'); board.classList.remove('selecting'); }
+  if (!ctx.loaded) { b.textContent = 'Locked'; b.className = 'badge'; $('#keysLbl').textContent = 'Keys'; }
+  else if (ctx.canEdit) { b.textContent = '✎ Edit mode'; b.className = 'badge mode-edit'; $('#keysLbl').textContent = 'Keys'; }
+  else { b.textContent = '👁 Read-only'; b.className = 'badge mode-view'; $('#keysLbl').textContent = 'Enter edit key'; }
+}
+function startSession({ canEdit, editKey = null, shareKey = null, payload, master = null, wf = null }) {
+  stopPolling(); clearTimeout(saveTimer); dirty = false;
+  saving = false; syncing = false; dragCount = 0;
+  data = sanitize(payload.data);
+  Object.assign(ctx, { loaded: true, canEdit, editKey, shareKey, master, wf, version: payload.version || 0, base: clone(data) });
+  selEdge = null; zOf.clear(); sel.clear(); paintSel(); syncName();
+  document.body.classList.remove('preview'); setModeUI();
+  closeModal($('#keyModal')); $('#kmClose').hidden = false;
+  renderAll(); fitView(); histReset();
+  searchIn.value = ''; runSearch();
+  setSaveState(canEdit ? 'saved' : 'live'); startPolling();   // editors poll too, so collaborators see each other's changes
+  commentsReset(); loadComments(true); presenceReset(); pingPresence();
+}
+function loadPreview() {
+  stopPolling(); clearTimeout(saveTimer); dirty = false;
+  Object.assign(ctx, { loaded: false, canEdit: false, editKey: null, shareKey: null, master: null, wf: null, version: 0, base: null });
+  data = sanitize(sampleData()); selEdge = null; zOf.clear(); sel.clear(); paintSel(); syncName();
+  document.body.classList.add('preview'); setModeUI(); setSaveState(''); renderAll(); fitView(); commentsReset(); presenceReset();
+}
+
+/* ===================== key modal ===================== */
+const keyModal = $('#keyModal'), keysModal = $('#keysModal');
+function openModal(m) { m.classList.add('show'); const i = m.querySelector('input[type=text]:not([hidden])'); if (i && m === keyModal) setTimeout(() => { try { i.focus({ preventScroll: true }); } catch {} }, 60); }
+function closeModal(m) { m.classList.remove('show'); }
+function keyError(msg) { const e = $('#keyErr'); e.textContent = msg; e.hidden = !msg; }
+function busy(on) { for (const id of ['btnLogin', 'btnShare', 'btnGen', 'btnDemo', 'btnCreate']) $('#' + id).disabled = on; }
+function setTab(t) {
+  document.querySelectorAll('.seg').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
+  $('#tabEdit').hidden = t !== 'edit'; $('#tabView').hidden = t !== 'view'; keyError('');
+  setTimeout(() => { const i = $(t === 'edit' ? '#editKeyIn' : '#shareKeyIn'); if (i && keyModal.classList.contains('show')) i.focus({ preventScroll: true }); }, 30);
+}
+document.querySelectorAll('.seg').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
+$('#backendNote').textContent = 'Storage: ' + backend.label;
+$('#kmClose').onclick = () => { if (ctx.loaded) closeModal(keyModal); };
+
+const rememberNow = key => { if ($('#remember').checked) { LS.set(REM_KEY, key); LS.set(REMTABS_ON, '1'); } else { try { localStorage.removeItem(REM_KEY); } catch {} LS.set(REMTABS_ON, ''); } };
+async function loginEdit(raw) {
+  keyError('');
+  const key = normKey(raw);
+  if (/^VIEW-/.test(key)) { setTab('view'); $('#shareKeyIn').value = key; return loginShare(key); }
+  if (!EDIT_RE.test(key)) return keyError('That doesn’t look like an edit key. It should look like EDIT-XXXX-XXXX-XXXX-XXXX-XXXX.');
+  busy(true);
+  try {
+    rememberNow(key);
+    const t = await openSpec({ master: key, wf: 'main' });
+    if (t === false) { try { localStorage.removeItem(REM_KEY); } catch {} return keyError('No workspace found for that edit key.'); }
+    if (!t) return;
+    history.replaceState(null, '', location.href.split(/[?#]/)[0]);
+  } catch (err) { keyError('Could not reach storage: ' + err.message); }
+  finally { busy(false); }
+}
+async function loginShare(raw) {
+  keyError('');
+  const key = extractShare(raw);
+  if (/^EDIT-/.test(key)) return keyError('That’s an edit key. Use the “Edit key” tab — or ask the owner for their read-only share key.');
+  if (!SHARE_RE.test(key)) return keyError('That doesn’t look like a share key. It should look like VIEW-XXXX-XXXX-XXXX-XXXX.');
+  busy(true);
+  try {
+    const t = await openSpec({ share: key });
+    if (t === false) return keyError('That share key wasn’t found — it may have been turned off.');
+    return !!t;
+  } catch (err) { keyError('Could not reach storage: ' + err.message); }
+  finally { busy(false); }
+}
+$('#btnLogin').onclick = () => loginEdit($('#editKeyIn').value);
+$('#editKeyIn').addEventListener('keydown', e => { if (e.key === 'Enter') loginEdit(e.target.value); });
+$('#btnShare').onclick = () => loginShare($('#shareKeyIn').value);
+$('#shareKeyIn').addEventListener('keydown', e => { if (e.key === 'Enter') loginShare(e.target.value); });
+
+let pending = null;
+function showGen() {
+  pending = { edit: genEditKey(), share: genShareKey() };
+  $('#genEdit').textContent = pending.edit; $('#genShare').textContent = pending.share;
+  $('#editMain').hidden = true; $('#genPanel').hidden = false; keyError('');
+}
+$('#btnGen').onclick = showGen;
+$('#btnGenBack').onclick = () => { pending = null; $('#genPanel').hidden = true; $('#editMain').hidden = false; };
+document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => copyText($('#' + b.dataset.copy).textContent)));
+async function createWorkspace(keys, seed) {
+  busy(true); keyError('');
+  try {
+    await backend.createWorkspace(keys.edit, keys.share, seed);
+    rememberNow(keys.edit);
+    const t = await openSpec({ master: keys.edit, wf: 'main' });
+    if (!t) throw new Error('could not open the new workspace');
+    $('#genPanel').hidden = true; $('#editMain').hidden = false; pending = null;
+    history.replaceState(null, '', location.href.split(/[?#]/)[0]);
+  } catch (err) { keyError('Could not create workspace: ' + err.message); }
+  finally { busy(false); }
+}
+$('#btnCreate').onclick = () => { if (pending) createWorkspace(pending, $('#genSample').checked ? sampleData() : starterData()); };
+$('#btnDemo').onclick = () => createWorkspace({ edit: genEditKey(), share: genShareKey() }, sampleData());
+
+/* ===================== keys panel (edit mode) ===================== */
+const shareLink = () => location.href.split(/[?#]/)[0] + '?share=' + ctx.shareKey;
+function fillKeysPanel() {
+  $('#kpEdit').textContent = editKeyShown ? ctx.master : ctx.master.slice(0, 5) + '••••-••••-••••-••••-••••';
+  $('#kpReveal').textContent = editKeyShown ? 'Hide' : 'Show';
+  $('#kpShare').textContent = ctx.shareKey; $('#kpLink').textContent = shareLink();
+  $('#kpNote').textContent = 'To brainstorm together, give a friend the EDIT key — you can both edit at the same time and changes merge automatically. Anyone with only the share key or link can view and leave comments, but not change the workflow. “New share key” turns the old link off. Storage: ' + backend.label + '.';
+}
+$('#btnKeys').onclick = () => {
+  if (ctx.loaded && ctx.canEdit) { editKeyShown = false; fillKeysPanel(); openModal(keysModal); }
+  else { $('#kmClose').hidden = !ctx.loaded; setTab('edit'); openModal(keyModal); }
+};
+$('#kpClose').onclick = () => closeModal(keysModal);
+$('#kpReveal').onclick = () => { editKeyShown = !editKeyShown; fillKeysPanel(); };
+$('#kpCopyEdit').onclick = () => copyText(ctx.master);
+$('#kpCopyShare').onclick = () => copyText(ctx.shareKey);
+$('#kpCopyLink').onclick = () => copyText(shareLink());
+armDelete($('#kpRotate'), async () => {
+  const nk = genShareKey();
+  try { await backend.rotateShareKey(ctx.editKey, nk); ctx.shareKey = nk; fillKeysPanel(); toast('New share key created — old link is off'); }
+  catch (err) { toast('Could not rotate: ' + err.message); }
+});
+$('#kpForget').onclick = () => { try { localStorage.removeItem(REM_KEY); localStorage.removeItem(REMTABS); } catch {} LS.set(REMTABS_ON, ''); toast('Saved keys and tabs forgotten on this device'); };
+$('#kpLock').onclick = async () => { await settle(); closeModal(keysModal); lockAll(); };
+
+/* ===================== export / import ===================== */
+$('#btnExport').onclick = () => {
+  const blob = new Blob([JSON.stringify(serialize(), null, 2)], { type: 'application/json' });
+  const a = h('a', { href: URL.createObjectURL(blob), download: (fileSafe(data.name) || 'idea-workflow') + '.json' }); document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+};
+$('#btnImport').onclick = () => { if (ctx.canEdit) $('#fileIn').click(); };
+$('#fileIn').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f || !ctx.canEdit) return;
+  try {
+    const d = sanitize(JSON.parse(await f.text()));
+    if (!d.nodes.length) { toast('No ideas found in that file'); return; }
+    if (!confirm(`Replace the current workflow with ${d.nodes.length} imported ideas?`)) return;
+    if (!d.name) d.name = data.name;                     // keep the current project name if the file has none
+    data = d; selEdge = null; sel.clear(); paintSel(); syncName(); renderAll(); fitView(); scheduleSave(); toast('Imported ✓');
+  } catch { toast('That file isn’t a valid workflow JSON'); }
+});
+
+
+/* ===================== undo / redo + auto-tidy ===================== */
+/* Undo is a 3-way merge, not a snapshot restore: undoing my step reverts only what that step changed, so a collaborator's
+   edits made in the meantime are kept. Each step is {before, after}; "lastSnap" is the state at the previous checkpoint
+   and is refreshed whenever someone else's changes arrive, so remote edits never get recorded as my steps. */
+let undoStack = [], redoStack = [], lastSnap = null, ckTimer = null;
+const btnUndo = $('#btnUndo'), btnRedo = $('#btnRedo');
+function histUI() { btnUndo.disabled = !undoStack.length; btnRedo.disabled = !redoStack.length; }
+function histReset() { clearTimeout(ckTimer); undoStack = []; redoStack = []; lastSnap = ctx.canEdit ? serialize() : null; histUI(); }
+function checkpoint() {
+  clearTimeout(ckTimer); if (!ctx.canEdit || !lastSnap) return;
+  const cur = serialize();
+  if (sig(cur) === sig(lastSnap)) { lastSnap = cur; return; }
+  undoStack.push({ before: lastSnap, after: cur }); if (undoStack.length > 100) undoStack.shift();
+  redoStack = []; lastSnap = cur; histUI();
+}
+function stepHistory(from, to, dir) {                     // dir 'undo': base=after, mine=before | 'redo': base=before, mine=after
+  if (!ctx.canEdit) return; checkpoint();
+  const st = from.pop(); if (!st) { histUI(); return; }
+  const cur = serialize(), base = dir === 'undo' ? st.after : st.before, mine = dir === 'undo' ? st.before : st.after;
+  const merged = merge3(base, mine, cur);
+  for (const n of merged.nodes) { const c = cur.nodes.find(x => x.id === n.id); if (c) { n.collapsed = c.collapsed; n.subs = keepCollapsed(n.subs, c.subs); } }
+  to.push(st);
+  if (J(merged) !== J(cur)) { applyData(merged); scheduleSave(); }
+  lastSnap = serialize(); histUI();
+}
+function keepCollapsed(subs, curSubs) {
+  const m = new Map(); (function walk(a) { for (const s of a) { m.set(s.id, s.collapsed); walk(s.children); } })(curSubs);
+  (function put(a) { for (const s of a) { if (m.has(s.id)) s.collapsed = m.get(s.id); put(s.children); } })(subs);
+  return subs;
+}
+const undo = () => stepHistory(undoStack, redoStack, 'undo'), redo = () => stepHistory(redoStack, undoStack, 'redo');
+btnUndo.onclick = undo; btnRedo.onclick = redo;
+
+function tidy() {
+  if (!ctx.canEdit || !data.nodes.length) return;
+  checkpoint();
+  const N = data.nodes, ids = new Set(N.map(n => n.id)), parents = new Map(N.map(n => [n.id, []])), kids = new Map(N.map(n => [n.id, []]));
+  for (const e of data.edges) if (ids.has(e.from) && ids.has(e.to)) { kids.get(e.from).push(e.to); parents.get(e.to).push(e.from); }
+  const depth = new Map(); const visiting = new Set();     // longest path from a root; cycles are cut safely
+  const dfs = id => {
+    if (depth.has(id)) return depth.get(id); if (visiting.has(id)) return 0; visiting.add(id);
+    let d = 0; for (const p of parents.get(id)) d = Math.max(d, dfs(p) + 1); visiting.delete(id); depth.set(id, d); return d;
+  };
+  N.forEach(n => dfs(n.id));
+  const linked = N.filter(n => parents.get(n.id).length || kids.get(n.id).length), loose = N.filter(n => !linked.includes(n));
+  const x0 = Math.min(...N.map(n => n.x)), y0 = Math.min(...N.map(n => n.y)), GX = 90, GY = 36;
+  const hOf = n => { const e = els.get(n.id); return e ? e.offsetHeight : 140; };
+  const cols = new Map(); for (const n of linked) { const d = depth.get(n.id); if (!cols.has(d)) cols.set(d, []); cols.get(d).push(n); }
+  const pos = new Map(); let x = x0, bottom = y0;
+  for (const d of [...cols.keys()].sort((a, b) => a - b)) {
+    const col = cols.get(d);
+    const bary = n => { const ps = parents.get(n.id).map(p => pos.get(p)).filter(Boolean); return ps.length ? ps.reduce((a, q) => a + q.y, 0) / ps.length : n.y; };
+    col.sort((a, b) => bary(a) - bary(b) || a.y - b.y);
+    let y = y0; for (const n of col) { pos.set(n.id, { x, y }); y += hOf(n) + GY; }
+    bottom = Math.max(bottom, y); x += Math.max(...col.map(n => n.w)) + GX;
+  }
+  if (loose.length) {                                      // unconnected ideas: neat grid underneath
+    const perRow = Math.max(1, Math.min(4, Math.ceil(Math.sqrt(loose.length)))); let cx = x0, cy = linked.length ? bottom + 30 : y0, rowH = 0, i = 0;
+    for (const n of loose.sort((a, b) => a.y - b.y || a.x - b.x)) {
+      pos.set(n.id, { x: cx, y: cy }); rowH = Math.max(rowH, hOf(n)); cx += n.w + GX;
+      if (++i % perRow === 0) { cx = x0; cy += rowH + GY; rowH = 0; }
+    }
+  }
+  for (const n of N) { const q = pos.get(n.id), el = els.get(n.id); n.x = Math.round(q.x); n.y = Math.round(q.y); if (el) { el.classList.add('tidying'); el.style.left = n.x + 'px'; el.style.top = n.y + 'px'; } }
+  const t0 = performance.now(), loop = () => { drawEdges(); if (performance.now() - t0 < 650) requestAnimationFrame(loop); }; loop();
+  setTimeout(() => { for (const el of els.values()) el.classList.remove('tidying'); fitView(); }, 680);
+  scheduleSave(); toast('Tidied ✨  (Ctrl+Z to undo)');
+}
+$('#btnTidy').onclick = tidy;
+
+/* ===================== tabs: several workflows open at once ===================== */
+/* A tab = one workflow you can open. Two ideas:
+   • SPACE — one edit key can hold several workflows. The first one ("main") is stored under the key itself; extra ones are stored
+     under  <edit key>#<id>  (the server just sees another secret string and hashes it), and a small index (<edit key>#index)
+     lists their ids so anyone with that edit key can find them. No extra database setup is needed for this.
+   • SEPARATE — a workflow created with its own brand-new edit key + share key (give it to different people).
+   You can also open another person's workflow in a tab with their edit key (edit) or share key/link (view).
+   Switching tabs saves the current workflow first, then reloads the other one; pan/zoom is remembered per tab. */
+const REMTABS = 'ideaflow.tabs', REMTABS_ON = 'ideaflow.remtabs';
+let tabs = [], activeTid = null, switching = false;
+const wfKey = (m, wf) => (!wf || wf === 'main') ? m : m + '#' + wf;
+const idxKey = m => m + '#index';
+const specId = sp => sp.master ? 'e:' + sp.master + '|' + (sp.wf || 'main') : 's:' + sp.share;
+const specOf = t => t.master ? { master: t.master, wf: t.wf } : { share: t.share };
+const tabHue = str => { let x = 7; for (const c of String(str)) x = (x * 33 + c.charCodeAt(0)) % 360; return x; };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+function persistTabs() {
+  try {
+    if (LS.get(REMTABS_ON, '') !== '1' || !tabs.length) { localStorage.removeItem(REMTABS); return; }
+    LS.set(REMTABS, JSON.stringify({ active: activeTid, list: tabs.map(t => ({ m: t.master, w: t.wf, s: t.share, n: t.name })) }));
+  } catch {}
+}
+function noteTabName() {
+  const t = tabs.find(x => x.tid === activeTid);
+  if (t && ctx.loaded && t.name !== (data.name || '')) { t.name = data.name || ''; renderTabs(); persistTabs(); }
+}
+function renderTabs() {
+  const el = $('#tabs'); el.textContent = ''; el.hidden = !tabs.length;
+  for (const t of tabs) {
+    const on = t.tid === activeTid;
+    const wrap = h('div', { class: 'tab' + (on ? ' on' : ''), role: 'presentation' });
+    const dot = h('span', { class: 'tab-dot' + (t.master ? '' : ' ro'), style: `--c:${tabHue(t.master || t.share)}` });
+    const b = h('button', { class: 'tab-b', role: 'tab', 'aria-selected': on ? 'true' : 'false',
+      title: (t.name || 'Untitled workflow') + (t.master ? ' — you can edit' : ' — read-only') + '  (tabs with the same colour dot share an edit key)' }, dot, h('span', { class: 'tab-t', text: t.name || 'Untitled workflow' }));
+    b.addEventListener('click', () => { if (!on) goTab(t); });
+    const x = h('button', { class: 'tab-x', 'aria-label': 'Close tab', title: 'Close tab (the workflow itself is kept)', text: '✕' });
+    x.addEventListener('click', e => { e.stopPropagation(); closeTab(t.tid); });
+    wrap.append(b, x); el.append(wrap);
+    if (on) requestAnimationFrame(() => { try { wrap.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch {} });
+  }
+  const add = h('button', { class: 'tab-add', title: 'New tab — new workflow, or open a friend’s', 'aria-label': 'New tab', text: '＋' });
+  add.addEventListener('click', openTabModal); el.append(add);
+}
+new ResizeObserver(() => document.documentElement.style.setProperty('--tbh', $('#toolbar').offsetHeight + 'px')).observe($('#toolbar'));
+
+async function settle() {                                // wait until the current workflow is fully saved
+  if (!ctx.loaded || !ctx.canEdit) return true;
+  const t0 = Date.now();
+  while ((dirty || saving) && Date.now() - t0 < 8000) { if (!saving) await flushSave(); await sleep(60); }
+  return !(dirty || saving);
+}
+async function loadSpec(sp) {
+  if (sp.master) {
+    const ek = wfKey(sp.master, sp.wf), r = await backend.loadByEditKey(ek);
+    return r ? { canEdit: true, editKey: ek, shareKey: r.shareKey, payload: r, master: sp.master, wf: sp.wf || 'main' } : null;
+  }
+  const r = await backend.loadByShareKey(sp.share);
+  return r ? { canEdit: false, shareKey: sp.share, payload: r, master: null, wf: null } : null;
+}
+/* open (or re-open) a workflow in its tab. Returns the tab, false = no such workflow, null = cancelled. Throws on network errors. */
+async function openSpec(sp) {
+  if (switching) return null; switching = true;
+  try {
+    if (ctx.loaded && !(await settle()) && !confirm('Your latest changes haven’t saved yet (offline?). Switch anyway and lose them?')) return null;
+    const L = await loadSpec(sp); if (!L) return false;
+    const cur = tabs.find(t => t.tid === activeTid); if (cur && ctx.loaded) cur.view = { x: view.x, y: view.y, k: view.k };
+    const tid = specId(sp); let t = tabs.find(x => x.tid === tid);
+    if (!t) { t = { tid, master: sp.master || null, wf: sp.master ? (sp.wf || 'main') : null, share: sp.master ? null : sp.share, name: '' }; tabs.push(t); }
+    activeTid = tid;
+    startSession(L);
+    t.name = data.name || '';
+    if (t.view) { Object.assign(view, t.view); applyView(); }
+    renderTabs(); persistTabs();
+    return t;
+  } finally { switching = false; }
+}
+async function goTab(t) {
+  try {
+    const r = await openSpec(specOf(t));
+    if (r === false) toast('That workflow isn’t available any more (key changed or share turned off)');
+  } catch (err) { toast('Could not open: ' + err.message); }
+}
+function lockAll() {
+  tabs = []; activeTid = null; persistTabs(); renderTabs(); loadPreview();
+  $('#editKeyIn').value = ''; $('#kmClose').hidden = true; setTab('edit'); openModal(keyModal);
+}
+async function closeTab(tid) {
+  const i = tabs.findIndex(t => t.tid === tid); if (i < 0) return;
+  if (tid !== activeTid) { tabs.splice(i, 1); renderTabs(); persistTabs(); return; }
+  await settle();
+  const [gone] = tabs.splice(i, 1), next = tabs[i] || tabs[i - 1];
+  if (!next) { lockAll(); return; }
+  let ok = null; try { ok = await openSpec(specOf(next)); } catch (err) { toast('Could not open: ' + err.message); }
+  if (!ok) { tabs.splice(i, 0, gone); activeTid = gone.tid; renderTabs(); if (ok === false) toast('That workflow isn’t available any more'); }
+}
+
+/* index of the extra workflows that share an edit key (the "main" workflow is implicit) */
+async function loadIndex(m) {
+  const r = await backend.loadByEditKey(idxKey(m)); if (!r) return null;
+  const ids = (Array.isArray(r.data && r.data.wfs) ? r.data.wfs : []).map(x => x && x.id).filter(id => typeof id === 'string' && /^[\w-]{1,40}$/.test(id) && id !== 'main');
+  return { ids, wfs: ids.map(id => ({ id })), version: r.version };
+}
+async function indexAdd(m, id) {                         // safe against two people adding at once (retries on conflict)
+  for (let i = 0; i < 6; i++) {
+    let idx = null; try { idx = await loadIndex(m); } catch (e) { if (i === 5) throw e; }
+    if (!idx) { try { await backend.createWorkspace(idxKey(m), genShareKey(), { wfs: [{ id }] }); return; } catch (e) { if (i === 5) throw e; await sleep(150); continue; } }
+    if (idx.ids.includes(id)) return;
+    const out = await backend.save(idxKey(m), { wfs: [...idx.wfs, { id }] }, idx.version);
+    if (out.ok) return;
+  }
+  throw new Error('could not update the workflow list — try again');
+}
+
+/* ---- "new tab" dialog ---- */
+const tabModal = $('#tabModal');
+const tmError = m => { const e = $('#tmErr'); e.textContent = m || ''; e.hidden = !m; };
+const tmBusy = on => { for (const id of ['tmCreateHere', 'tmCreateSep', 'tmOpen']) $('#' + id).disabled = on; };
+async function openTabModal() {
+  tmError(''); $('#tmName').value = ''; $('#tmKey').value = ''; $('#tmList').textContent = ''; $('#tmOthers').hidden = true;
+  $('#tmRemember').checked = LS.get(REMTABS_ON, '') === '1';
+  const here = ctx.loaded && ctx.canEdit && ctx.master; $('#tmHere').hidden = !here;
+  openModal(tabModal); setTimeout(() => { try { $('#tmName').focus({ preventScroll: true }); } catch {} }, 80);
+  if (here) fillOthers(ctx.master);
+}
+async function fillOthers(m) {
+  try {
+    const idx = await loadIndex(m), ids = ['main', ...(idx ? idx.ids : [])];
+    const rows = await Promise.all(ids.map(async id => {
+      if (tabs.some(t => t.tid === specId({ master: m, wf: id }))) return null;
+      try { const r = await backend.loadByEditKey(wfKey(m, id)); return r ? { id, name: sanitize(r.data).name || 'Untitled workflow' } : null; } catch { return null; }
+    }));
+    if (!tabModal.classList.contains('show') || ctx.master !== m) return;
+    const list = rows.filter(Boolean); if (!list.length) return;
+    for (const r of list) {
+      const b = h('button', { class: 'pillbtn', text: 'Open' });
+      b.addEventListener('click', async () => { closeModal(tabModal); await goTab({ master: m, wf: r.id }); });
+      $('#tmList').append(h('div', { class: 'tm-row' }, h('span', { text: r.name }), b));
+    }
+    $('#tmOthers').hidden = false;
+  } catch { /* offline: the other sections still work */ }
+}
+$('#tmClose').onclick = () => closeModal(tabModal);
+$('#tmRemember').onchange = e => { LS.set(REMTABS_ON, e.target.checked ? '1' : ''); persistTabs(); };
+$('#tmCreateHere').onclick = async () => {
+  const m = ctx.master; if (!m || !ctx.canEdit) return;
+  tmBusy(true); tmError('');
+  try {
+    const id = uid(), name = $('#tmName').value.trim().slice(0, 80).replace(/[\r\n]+/g, ' ');
+    await backend.createWorkspace(wfKey(m, id), genShareKey(), { ...starterData(), name });
+    await indexAdd(m, id);
+    closeModal(tabModal); await openSpec({ master: m, wf: id });
+  } catch (err) { tmError('Could not create the workflow: ' + err.message); }
+  finally { tmBusy(false); }
+};
+$('#tmCreateSep').onclick = async () => {
+  tmBusy(true); tmError('');
+  try {
+    const keys = { edit: genEditKey(), share: genShareKey() }, name = $('#tmName').value.trim().slice(0, 80).replace(/[\r\n]+/g, ' ');
+    await backend.createWorkspace(keys.edit, keys.share, { ...starterData(), name });
+    closeModal(tabModal);
+    const t = await openSpec({ master: keys.edit, wf: 'main' });
+    if (t) { editKeyShown = true; fillKeysPanel(); openModal(keysModal); toast('Save this new edit key — it can’t be recovered'); }
+  } catch (err) { tmError('Could not create the workflow: ' + err.message); }
+  finally { tmBusy(false); }
+};
+async function tmOpenKey() {
+  tmError(''); const raw = $('#tmKey').value;
+  const asShare = /VIEW-|[?&]share=/i.test(raw), key = asShare ? extractShare(raw) : normKey(raw);
+  if (asShare ? !SHARE_RE.test(key) : !EDIT_RE.test(key)) return tmError('That doesn’t look like an edit key (EDIT-XXXX-…) or a share key / link (VIEW-XXXX-…).');
+  tmBusy(true);
+  try {
+    const t = await openSpec(asShare ? { share: key } : { master: key, wf: 'main' });
+    if (t === false) return tmError(asShare ? 'That share key wasn’t found — it may have been turned off.' : 'No workflow found for that edit key.');
+    if (!t) return;
+    closeModal(tabModal);
+    if (t.master) { try { const idx = await loadIndex(t.master); if (idx && idx.ids.length) toast(`That space has ${idx.ids.length} more workflow${idx.ids.length > 1 ? 's' : ''} — open them from ＋`); } catch {} }
+  } catch (err) { tmError('Could not reach storage: ' + err.message); }
+  finally { tmBusy(false); }
+}
+$('#tmOpen').onclick = tmOpenKey;
+$('#tmKey').addEventListener('keydown', e => { if (e.key === 'Enter') tmOpenKey(); });
+$('#tmName').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); if (!$('#tmHere').hidden) $('#tmCreateHere').click(); else $('#tmCreateSep').click(); } });
+
+/* ===================== keyboard ===================== */
+addEventListener('keydown', e => {
+  const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement && document.activeElement.tagName);
+  if (e.key === 'Escape') {
+    if (tabModal.classList.contains('show')) closeModal(tabModal);
+    else if (keysModal.classList.contains('show')) closeModal(keysModal);
+    else if (keyModal.classList.contains('show') && ctx.loaded) closeModal(keyModal);
+    else if (!$('#composer').hidden) closeComposer();
+    else if (!$('#themeMenu').hidden) closeThemeMenu();
+    else if (!$('#cpanel').hidden) toggleCommentsPanel(false);
+    else if (sel.size) clearSel();
+    else if (selEdge) { selEdge = null; drawEdges(); }
+  }
+  if (!typing && e.key === '/' && !e.ctrlKey && !e.metaKey) { e.preventDefault(); searchIn.focus(); return; }
+  if (typing || !ctx.canEdit || document.querySelector('.scrim.show')) return;
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); if (e.shiftKey) redo(); else undo(); return; }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); redo(); return; }
+  if ((e.key === 'Delete' || e.key === 'Backspace') && sel.size) { e.preventDefault(); deleteSelected(); }
+  else if ((e.key === 'Delete' || e.key === 'Backspace') && selEdge) { e.preventDefault(); removeEdge(selEdge); }
+  else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'a') { e.preventDefault(); data.nodes.forEach(n => sel.add(n.id)); paintSel(); }
+});
+
+/* ===================== comments ===================== */
+/* Anyone with the share key OR the edit key can read and post comments. Right-click (or long-press) anywhere on the canvas.
+   A comment is stored with a canvas position, plus the idea it was dropped on (so it follows that idea when it moves).
+   "Hide" is a personal, per-device setting — it never changes what other people see. */
+const LS = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : v; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+const lsJSON = (k, d) => { try { return JSON.parse(LS.get(k, '')) ?? d; } catch { return d; } };
+let comments = [], openPinId = null, commentMode = false, commentsBusy = false, cDraft = null, cGhost = null;
+let hiddenIds = new Set(), hideAllComments = LS.get('ideaflow.hideall', '') === '1', suppressClick = false;
+const myIds = new Set(lsJSON('ideaflow.mine', []));                           // comments this browser wrote (may delete them)
+let ctoken = LS.get('ideaflow.ctoken', ''); if (ctoken.length < 16) { ctoken = genKey('c', 6); LS.set('ideaflow.ctoken', ctoken); }   // private proof of authorship
+const pinsEl = $('#pins'), pinEls = new Map(), composer = $('#composer');
+const cKey = () => ctx.editKey || ctx.shareKey;
+const hiddenKey = () => 'ideaflow.hidden.' + (ctx.shareKey || '');
+const saveMine = () => LS.set('ideaflow.mine', JSON.stringify([...myIds].slice(-500)));
+const saveHidden = () => LS.set(hiddenKey(), JSON.stringify([...hiddenIds]));
+const canDeleteComment = c => ctx.canEdit || myIds.has(c.id);
+let showResolved = LS.get('ideaflow.showresolved', '') === '1';
+const replyDrafts = new Map(), replyOpen = new Set();
+const isHidden = c => hideAllComments || hiddenIds.has(c.id) || (c.resolved && !showResolved);
+const rootsOf = () => comments.filter(c => !c.parent), repliesOf = id => comments.filter(c => c.parent === id);
+const canResolve = c => ctx.canEdit || myIds.has(c.id);
+const hueOf = t => { let x = 0; for (const ch of String(t)) x = (x * 31 + ch.charCodeAt(0)) % 360; return x; };
+function ago(ms) {
+  const sec = Math.max(0, (Date.now() - ms) / 1000);
+  if (sec < 45) return 'just now'; if (sec < 3600) return Math.round(sec / 60) + ' min ago';
+  if (sec < 86400) return Math.round(sec / 3600) + ' h ago'; return Math.round(sec / 86400) + ' d ago';
+}
+const cleanComment = c => ({
+  id: String((c && c.id) || '').slice(0, 64), author: str(c.author, 40) || 'Guest', body: str(c.body, 500),
+  x: num(c.x, 0), y: num(c.y, 0), node_id: typeof c.node_id === 'string' ? c.node_id.slice(0, 40) : null,
+  dx: c.dx == null ? null : num(c.dx, 0), dy: c.dy == null ? null : num(c.dy, 0), created: num(c.created, Date.now()),
+  parent: typeof c.parent_id === 'string' && c.parent_id ? c.parent_id.slice(0, 64) : null, resolved: !!c.resolved
+});
+function commentPos(c) { const n = c.node_id && byId(c.node_id); return n ? { x: n.x + (c.dx || 0), y: n.y + (c.dy || 0) } : { x: c.x, y: c.y }; }
+
+/* ---- pins on the canvas ---- */
+function fitPinCard(el) {                      // open the card downwards when there is no room above (under the toolbar)
+  const card = el.querySelector('.pcard'); if (!card) return; el.classList.remove('below');
+  const top = el.getBoundingClientRect().top - card.offsetHeight - 8;
+  if (top < $('#toolbar').offsetHeight + 8) el.classList.add('below');
+}
+function setOpenPin(id) { openPinId = id; for (const [pid, el] of pinEls) { el.classList.toggle('open', pid === id); if (pid === id) fitPinCard(el); } }
+function placePins() {
+  for (const c of comments) { const el = pinEls.get(c.id); if (!el) continue; const p = commentPos(c); el.style.left = p.x + 'px'; el.style.top = p.y + 'px'; }
+  if (cGhost && cDraft) { const p = commentPos(cDraft); cGhost.style.left = p.x + 'px'; cGhost.style.top = p.y + 'px'; }
+}
+function repliesBlock(root) {
+  const wrap = h('div', { class: 'thr' });
+  for (const r of repliesOf(root.id)) {
+    const hd = h('div', { class: 'thr-h' }, h('b', { text: r.author }), h('span', { text: ago(r.created) }));
+    if (canDeleteComment(r)) { const d = h('button', { class: 'thr-del', title: 'Delete reply', 'aria-label': 'Delete reply', text: '🗑' }); armDelete(d, () => removeComment(r)); hd.append(d); }
+    wrap.append(h('div', { class: 'thr-r' }, hd, h('div', { class: 'thr-b', text: r.body })));
+  }
+  if (replyOpen.has(root.id)) {
+    const ta = h('textarea', { class: 'reply-in', 'data-root': root.id, rows: 2, maxlength: 500, placeholder: 'Write a reply…  (Ctrl+Enter to send)' });
+    ta.value = replyDrafts.get(root.id) || '';
+    ta.addEventListener('input', () => replyDrafts.set(root.id, ta.value));
+    ta.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); sendReply(root); }
+      else if (e.key === 'Escape') { e.stopPropagation(); replyOpen.delete(root.id); rerenderComments(); }
+    });
+    ta.addEventListener('click', e => e.stopPropagation());
+    const send = h('button', { class: 'pillbtn primary', text: 'Send' }); send.addEventListener('click', e => { e.stopPropagation(); sendReply(root); });
+    wrap.append(h('div', { class: 'reply-box' }, ta, send));
+  }
+  return wrap;
+}
+function threadButtons(root, cls) {
+  const reply = h('button', { class: 'pillbtn', text: '↩ Reply', title: 'Reply to this comment' });
+  reply.addEventListener('click', e => { e.stopPropagation(); replyOpen.add(root.id); rerenderComments(); const t = document.querySelector(`${cls} .reply-in[data-root="${CSS.escape(root.id)}"]`); if (t) t.focus({ preventScroll: true }); });
+  const out = [reply];
+  if (canResolve(root)) {
+    const rs = h('button', { class: 'pillbtn', text: root.resolved ? '↺ Reopen' : '✓ Resolve', title: root.resolved ? 'Mark this thread as open again' : 'Mark this thread as done' });
+    rs.addEventListener('click', e => { e.stopPropagation(); setResolved(root, !root.resolved); }); out.push(rs);
+  }
+  return out;
+}
+function renderPins() {
+  pinsEl.textContent = ''; pinEls.clear();
+  for (const c of rootsOf()) {
+    if (isHidden(c)) continue;
+    const nrep = repliesOf(c.id).length;
+    const bub = h('button', { class: 'pin-bub', title: c.author + ': ' + c.body.slice(0, 80), 'aria-label': 'Comment by ' + c.author, text: (c.author[0] || '?').toUpperCase() }, nrep ? h('span', { class: 'pin-n', text: String(nrep + 1) }) : null);
+    bub.addEventListener('click', e => { e.stopPropagation(); setOpenPin(openPinId === c.id ? null : c.id); });
+    const hideBtn = h('button', { class: 'pillbtn', text: '🙈 Hide', title: 'Hide this comment on your screen (does not delete it)' });
+    hideBtn.addEventListener('click', () => toggleHide(c.id));
+    const acts = h('div', { class: 'pc-acts' }, ...threadButtons(c, '.pcard'), hideBtn);
+    if (canDeleteComment(c)) { const del = h('button', { class: 'pillbtn danger', text: '🗑 Delete' }); armDelete(del, () => removeComment(c)); acts.append(del); }
+    const card = h('div', { class: 'pcard glass' }, h('div', { class: 'pc-head' }, h('b', { text: c.author }), h('span', { text: ago(c.created) })),
+      c.resolved ? h('div', {}, h('span', { class: 'done-tag', text: '✓ Resolved' })) : null, h('div', { class: 'pc-body', text: c.body }), repliesBlock(c), acts);
+    const pin = h('div', { class: 'pin' + (openPinId === c.id ? ' open' : ''), 'data-id': c.id }, bub, card);
+    pin.style.setProperty('--ph', hueOf(c.author));
+    pin.addEventListener('contextmenu', e => e.preventDefault());
+    pinsEl.append(pin); pinEls.set(c.id, pin);
+  }
+  if (cGhost) pinsEl.append(cGhost);
+  placePins();
+  const op = openPinId && pinEls.get(openPinId); if (op) fitPinCard(op);
+}
+
+/* ---- side panel ---- */
+function renderPanel() {
+  const list = $('#cpList'); list.textContent = '';
+  const all = rootsOf(), open = all.filter(c => !c.resolved), nDone = all.length - open.length;
+  const items = (showResolved ? all : open).slice().reverse();
+  $('#cpEmpty').hidden = items.length > 0;
+  $('#cpEmpty').textContent = all.length && !items.length ? 'All threads are resolved 🎉  Use “Show resolved” to see them.' : 'No comments yet. Right-click anywhere on the canvas (or press “＋ Add comment”, or long-press on a touch screen) to leave one.';
+  $('#cpTitle').textContent = 'Comments' + (open.length ? ` (${open.length})` : '');
+  const badge = $('#cBadge'); badge.hidden = !open.length; badge.textContent = open.length > 99 ? '99+' : String(open.length);
+  $('#cpHideAll').textContent = hideAllComments ? '👁 Show all' : '🙈 Hide all';
+  const rb = $('#cpResolved'); rb.hidden = !nDone; rb.textContent = showResolved ? '✓ Hide resolved' : `✓ Show resolved (${nDone})`;
+  for (const c of items) {
+    const n = c.node_id && byId(c.node_id), hid = hideAllComments || hiddenIds.has(c.id);
+    const av = h('span', { class: 'ci-av', text: (c.author[0] || '?').toUpperCase() }); av.style.setProperty('--ph', hueOf(c.author));
+    const eye = h('button', { class: 'pillbtn', text: hid ? '👁 Show' : '🙈 Hide', title: hid ? 'Show this comment on the canvas' : 'Hide this comment on the canvas (it is not deleted)' });
+    eye.addEventListener('click', e => { e.stopPropagation(); toggleHide(c.id); });
+    const go = h('button', { class: 'pillbtn', text: '📍 Go to' });
+    go.addEventListener('click', e => { e.stopPropagation(); goToComment(c); });
+    const acts = h('div', { class: 'ci-acts' }, go, ...threadButtons(c, '#cpanel'), eye);
+    if (canDeleteComment(c)) { const del = h('button', { class: 'pillbtn danger', text: '🗑' , title: 'Delete comment (and its replies)' }); armDelete(del, () => removeComment(c)); acts.append(del); }
+    const row = h('div', { class: 'citem' + (hid ? ' hid' : '') + (c.resolved ? ' done' : ''), tabindex: '0', role: 'button', title: 'Click to jump to this comment' },
+      h('div', { class: 'ci-top' }, av, h('b', { text: c.author }), c.resolved ? h('span', { class: 'done-tag', text: '✓ Resolved' }) : null, h('span', { class: 'ci-time', text: ago(c.created) })),
+      n ? h('div', { class: 'ci-where', text: '📌 on “' + (n.title || 'Untitled idea') + '”' }) : null,
+      h('div', { class: 'ci-body', text: c.body }), repliesBlock(c), acts);
+    row.addEventListener('click', e => { if (!e.target.closest('button,textarea,.thr')) goToComment(c); });
+    row.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target === row) goToComment(c); });
+    list.append(row);
+  }
+}
+function rerenderComments() {              // redraw pins + panel without losing a half-typed reply
+  const a = document.activeElement, inReply = a && a.classList && a.classList.contains('reply-in');
+  const id = inReply ? a.dataset.root : null, where = inReply && a.closest('#cpanel') ? '#cpanel' : '.pcard', sel = inReply ? [a.selectionStart, a.selectionEnd] : null;
+  renderPins(); renderPanel();
+  if (id) { const t = document.querySelector(`${where} .reply-in[data-root="${CSS.escape(id)}"]`); if (t) { t.focus({ preventScroll: true }); try { t.setSelectionRange(sel[0], sel[1]); } catch {} } }
+}
+async function setResolved(c, v) {
+  try {
+    await backend.resolveComment(cKey(), c.id, v, ctoken); c.resolved = v;
+    if (v && !showResolved && openPinId === c.id) openPinId = null;
+    rerenderComments(); toast(v ? 'Marked as resolved ✓' : 'Reopened');
+  } catch (err) { toast(/function|schema cache|does not exist|PGRST/i.test(err.message) ? 'Replies/resolve aren’t set up on the server yet — run supabase-setup.sql' : 'Could not change: ' + err.message); }
+}
+async function sendReply(root) {
+  const body = (replyDrafts.get(root.id) || '').trim(); if (!body) return;
+  const author = LS.get('ideaflow.name', '').trim().slice(0, 40) || (ctx.canEdit ? 'Editor' : 'Guest');
+  try {
+    const c = cleanComment(await backend.addComment(cKey(), { author, body, x: root.x, y: root.y, node_id: root.node_id, dx: root.dx, dy: root.dy, parent_id: root.id }, ctoken));
+    myIds.add(c.id); saveMine(); comments.push(c); replyDrafts.delete(root.id); replyOpen.delete(root.id); rerenderComments(); toast('Reply posted ✓');
+  } catch (err) { toast(/function|schema cache|does not exist|PGRST/i.test(err.message) ? 'Replies aren’t set up on the server yet — run supabase-setup.sql' : 'Could not reply: ' + err.message); }
+}
+$('#cpResolved').onclick = () => { showResolved = !showResolved; LS.set('ideaflow.showresolved', showResolved ? '1' : ''); renderPins(); renderPanel(); };
+function toggleCommentsPanel(open) {
+  const pnl = $('#cpanel'); pnl.hidden = open === undefined ? !pnl.hidden : !open;
+  $('#btnComments').classList.toggle('on', !pnl.hidden); $('#btnComments').setAttribute('aria-expanded', String(!pnl.hidden));
+  if (!pnl.hidden) renderPanel();
+}
+
+/* ---- fly the view to a comment ---- */
+function tweenView(x, y, k) {
+  cancelAnimationFrame(tweenRaf);
+  const x0 = view.x, y0 = view.y, k0 = view.k, t0 = performance.now(), D = 420;
+  const step = now => {
+    const t = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - t, 3);
+    view.x = x0 + (x - x0) * e; view.y = y0 + (y - y0) * e; view.k = k0 + (k - k0) * e; applyView();
+    if (t < 1) tweenRaf = requestAnimationFrame(step);
+  };
+  tweenRaf = requestAnimationFrame(step);
+}
+function goToComment(c) {
+  if (hiddenIds.delete(c.id)) saveHidden();
+  if (hideAllComments) { hideAllComments = false; LS.set('ideaflow.hideall', ''); toast('Showing all comments again'); }
+  openPinId = c.id; renderPins(); renderPanel();
+  const p = commentPos(c), r = board.getBoundingClientRect(), pnl = $('#cpanel');
+  const panelW = pnl.hidden ? 0 : pnl.offsetWidth + 24, k = clamp(Math.max(view.k, 0.8), 0.25, 2.2);
+  tweenView((r.width - panelW) / 2 - p.x * k, r.height / 2 + 50 - p.y * k, k);
+  const el = pinEls.get(c.id); if (el) { el.classList.add('pulse'); setTimeout(() => el.classList.remove('pulse'), 2200); }
+}
+
+/* ---- hide / delete ---- */
+function toggleHide(id) {
+  if (hiddenIds.has(id)) hiddenIds.delete(id); else hiddenIds.add(id);
+  saveHidden(); if (openPinId === id && hiddenIds.has(id)) openPinId = null;
+  renderPins(); renderPanel();
+}
+$('#cpHideAll').onclick = () => { hideAllComments = !hideAllComments; LS.set('ideaflow.hideall', hideAllComments ? '1' : ''); renderPins(); renderPanel(); };
+async function removeComment(c) {
+  try {
+    await backend.deleteComment(cKey(), c.id, ctoken);
+    comments = comments.filter(x => x.id !== c.id && x.parent !== c.id); myIds.delete(c.id); saveMine(); replyDrafts.delete(c.id); replyOpen.delete(c.id);
+    if (openPinId === c.id) openPinId = null;
+    rerenderComments(); toast(c.parent ? 'Reply deleted' : 'Comment deleted');
+  } catch (err) { toast('Could not delete: ' + err.message); }
+}
+
+/* ---- load + poll ---- */
+function commentsReset() {
+  comments = []; openPinId = null; replyDrafts.clear(); replyOpen.clear(); closeComposer(); commentMode = false; board.classList.remove('commenting');
+  hiddenIds = new Set(lsJSON(hiddenKey(), [])); toggleCommentsPanel(false); renderPins(); renderPanel();
+}
+async function loadComments(first = false) {
+  if (!ctx.loaded || commentsBusy) return;
+  commentsBusy = true;
+  try {
+    const list = (await backend.listComments(cKey())).map(cleanComment);
+    if (J(list) === J(comments)) return;
+    if (!first) {
+      const known = new Set(comments.map(c => c.id)), fresh = list.filter(c => !known.has(c.id) && !myIds.has(c.id));
+      if (fresh.length) toast(fresh.length === 1 ? `💬 ${fresh[0].author} ${fresh[0].parent ? 'replied' : 'left a comment'}` : `💬 ${fresh.length} new comments`);
+    }
+    comments = list; if (openPinId && !list.some(c => c.id === openPinId)) openPinId = null;
+    rerenderComments();
+  } catch { /* offline, or the comments SQL has not been run on the server yet */ }
+  finally { commentsBusy = false; }
+}
+const pollComments = () => { if (!document.hidden) loadComments(false); };
+
+/* ---- composer: right-click / long-press / "＋ Add comment" ---- */
+function anchorAt(clientX, clientY, target) {
+  const p = worldPoint({ clientX, clientY }), el = target && target.closest ? target.closest('.node') : null, n = el && byId(el.dataset.id);
+  return n ? { x: p.x, y: p.y, node_id: n.id, dx: p.x - n.x, dy: p.y - n.y } : { x: p.x, y: p.y, node_id: null, dx: null, dy: null };
+}
+const updateCmpCount = () => { $('#cmpCount').textContent = $('#cmpText').value.length + '/500'; };
+function openComposer(clientX, clientY, target) {
+  if (!ctx.loaded) return;
+  cDraft = anchorAt(clientX, clientY, target); commentMode = false; board.classList.remove('commenting');
+  const n = cDraft.node_id && byId(cDraft.node_id);
+  $('#cmpWhere').textContent = n ? '📌 On “' + (n.title || 'Untitled idea') + '”' : '📌 On the canvas';
+  $('#cmpName').value = LS.get('ideaflow.name', ''); $('#cmpText').value = ''; updateCmpCount();
+  composer.hidden = false;
+  const w = composer.offsetWidth, hh = composer.offsetHeight;
+  composer.style.left = clamp(clientX + 14, 8, innerWidth - w - 8) + 'px'; composer.style.top = clamp(clientY + 8, 8, innerHeight - hh - 8) + 'px';
+  if (cGhost) cGhost.remove();
+  cGhost = h('div', { class: 'pin ghost' }, h('span', { class: 'pin-bub', text: '＋' })); pinsEl.append(cGhost); placePins();
+  setTimeout(() => { try { ($('#cmpName').value ? $('#cmpText') : $('#cmpName')).focus({ preventScroll: true }); } catch {} }, 30);
+}
+function closeComposer() { composer.hidden = true; cDraft = null; if (cGhost) { cGhost.remove(); cGhost = null; } }
+async function postComment() {
+  if (!cDraft) return;
+  const body = $('#cmpText').value.trim();
+  if (!body) { $('#cmpText').focus(); return; }
+  const author = $('#cmpName').value.trim().slice(0, 40) || 'Guest';
+  LS.set('ideaflow.name', author === 'Guest' ? '' : author);
+  const btn = $('#cmpPost'); btn.disabled = true;
+  try {
+    const c = cleanComment(await backend.addComment(cKey(), { author, body, ...cDraft }, ctoken));
+    myIds.add(c.id); saveMine(); comments.push(c); closeComposer(); openPinId = c.id;
+    renderPins(); renderPanel(); toast('Comment posted ✓');
+  } catch (err) {
+    toast(/function|schema cache|does not exist|PGRST/i.test(err.message) ? 'Comments aren’t set up on the server yet — run supabase-setup.sql' : 'Could not post: ' + err.message);
+  } finally { btn.disabled = false; }
+}
+$('#cmpText').addEventListener('input', updateCmpCount);
+$('#cmpText').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); postComment(); } });
+$('#cmpName').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('#cmpText').focus(); } });
+$('#cmpPost').onclick = postComment;
+$('#cmpCancel').onclick = closeComposer;
+$('#btnComments').onclick = () => toggleCommentsPanel();
+$('#cpClose').onclick = () => toggleCommentsPanel(false);
+$('#cpAdd').onclick = () => { commentMode = true; board.classList.add('commenting'); toast('Click anywhere on the canvas to place your comment'); };
+let fieldWasFocused = false;                                          // a right-click focuses a field before the menu event, so remember the state from just before
+document.addEventListener('pointerdown', e => { const f = e.target.closest && e.target.closest('input,textarea'); fieldWasFocused = !!f && document.activeElement === f; }, true);
+board.addEventListener('contextmenu', e => {                           // right-click anywhere → comment
+  if (!ctx.loaded) return;
+  if (e.target.closest('.pin')) { e.preventDefault(); return; }
+  const fld = e.target.closest('input,textarea');
+  if (fld && !fld.readOnly && fieldWasFocused) return;   // already typing in that field → keep the normal copy/paste menu
+  e.preventDefault(); openComposer(e.clientX, e.clientY, e.target);
+});
+board.addEventListener('pointerdown', e => {                           // "＋ Add comment" placement mode (also works on touch)
+  if (!commentMode || e.target.closest('.pin')) return;
+  e.preventDefault(); e.stopPropagation(); suppressClick = true; setTimeout(() => { suppressClick = false; }, 500);
+  openComposer(e.clientX, e.clientY, e.target);
+}, true);
+board.addEventListener('click', e => { if (suppressClick) { e.stopPropagation(); e.preventDefault(); suppressClick = false; } }, true);
+document.addEventListener('pointerdown', e => { if (openPinId && !e.target.closest('.pin,#cpanel')) setOpenPin(null); });
+setInterval(() => { if (!$('#cpanel').hidden) renderPanel(); }, 60000);   // keep "5 min ago" fresh
+
+
+/* ===================== who's online (names + live pointers) ===================== */
+/* Every open tab calls ping() every few seconds with its name and pointer position (share key or edit key, never the workflow data).
+   The server tells it who else was seen in the last ~12 s. The server — not the browser — decides who counts as an editor. */
+const clientId = genKey('p', 4);
+let peers = [], myPt = null, pingBusy = false;
+const curEls = new Map(), pmList = $('#pmList'), peopleMenu = $('#peopleMenu'), cursorsEl = $('#cursors');
+const myName = () => LS.get('ideaflow.name', '').trim().slice(0, 40) || ((ctx.canEdit ? 'Editor' : 'Viewer') + '-' + clientId.slice(-3).toLowerCase());
+board.addEventListener('pointermove', e => { if (ctx.loaded && e.pointerType !== 'touch') myPt = worldPoint(e); }, { passive: true });
+const cleanPeer = p => ({ id: String(p.client_id || '').slice(0, 64), name: str(p.name, 40) || 'Guest', editor: !!p.is_editor, x: p.x == null ? null : num(p.x, 0), y: p.y == null ? null : num(p.y, 0) });
+function renderCursors() {
+  const seen = new Set();
+  for (const p of peers) {
+    if (p.x == null || p.y == null) continue; seen.add(p.id);
+    let el = curEls.get(p.id);
+    if (!el) { el = h('div', { class: 'cur' }, h('span', { class: 'cur-a' }), h('span', { class: 'cur-n' })); curEls.set(p.id, el); cursorsEl.append(el); el.style.left = p.x + 'px'; el.style.top = p.y + 'px'; }
+    el.querySelector('.cur-n').textContent = p.name; el.style.setProperty('--ph', hueOf(p.name));
+    requestAnimationFrame(() => { el.style.left = p.x + 'px'; el.style.top = p.y + 'px'; });
+  }
+  for (const [id, el] of curEls) if (!seen.has(id)) { el.remove(); curEls.delete(id); }
+}
+function renderPeople() {
+  const n = peers.length;
+  $('#peopleN').textContent = n ? String(n + 1) : ''; $('#btnPeople').classList.toggle('on', n > 0);
+  $('#btnPeople').title = n ? `${n + 1} people here: you + ${peers.map(p => p.name).join(', ')}` : 'Who’s online — nobody else right now';
+  pmList.textContent = ''; $('#pmNone').hidden = n > 0;
+  for (const p of peers) { const d = h('span', { class: 'pm-dot' }); d.style.setProperty('--ph', hueOf(p.name)); pmList.append(h('div', { class: 'pm-row' }, d, h('b', { text: p.name }), h('span', { class: 'pm-role', text: p.editor ? 'can edit' : 'viewing' }))); }
+  renderCursors();
+}
+async function pingPresence() {
+  if (!ctx.loaded || pingBusy || document.hidden) return;
+  const key = cKey(); pingBusy = true;
+  try {
+    const r = await backend.ping(key, clientId, myName(), myPt ? Math.round(myPt.x) : null, myPt ? Math.round(myPt.y) : null);
+    if (key !== cKey()) return;                                       // switched tab while waiting
+    peers = (Array.isArray(r) ? r : []).filter(p => p && p.client_id && p.client_id !== clientId).slice(0, 40).map(cleanPeer); renderPeople();
+  } catch { /* offline, or the SQL has not been run yet — presence is optional */ }
+  finally { pingBusy = false; }
+}
+function presenceReset() { peers = []; myPt = null; renderPeople(); peopleMenu.hidden = true; $('#btnPeople').setAttribute('aria-expanded', 'false'); }
+$('#btnPeople').onclick = e => {
+  e.stopPropagation();
+  peopleMenu.hidden = !peopleMenu.hidden; $('#btnPeople').setAttribute('aria-expanded', String(!peopleMenu.hidden));
+  if (!peopleMenu.hidden) {
+    $('#pmName').value = LS.get('ideaflow.name', '');  $('#pmName').placeholder = myName();
+    const r = $('#btnPeople').getBoundingClientRect(); peopleMenu.style.top = (r.bottom + 8) + 'px'; peopleMenu.style.left = clamp(r.right - peopleMenu.offsetWidth, 8, innerWidth - peopleMenu.offsetWidth - 8) + 'px';
+  }
+};
+$('#pmName').addEventListener('change', () => { LS.set('ideaflow.name', $('#pmName').value.trim().slice(0, 40)); pingPresence(); });
+$('#pmName').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('#pmName').blur(); } });
+document.addEventListener('pointerdown', e => { if (!peopleMenu.hidden && !e.target.closest('#peopleMenu,#btnPeople')) { peopleMenu.hidden = true; $('#btnPeople').setAttribute('aria-expanded', 'false'); } });
+
+/* ===================== pictures on ideas ===================== */
+/* Each picture is shrunk in the browser to a JPEG of at most ~300 KB, stored in its own table (never inside the workflow data, so saving
+   and syncing stay fast), and the idea just remembers the picture's id. Only the edit key can add pictures; share-key viewers can see them. */
+const imgCache = new Map(), imgQueue = []; let imgActive = 0;
+const pumpImgs = () => { while (imgActive < 3 && imgQueue.length) { const job = imgQueue.shift(); imgActive++; job().finally(() => { imgActive--; pumpImgs(); }); } };
+function getImg(id) {
+  if (imgCache.has(id)) return imgCache.get(id);
+  const pr = new Promise(res => imgQueue.push(async () => { try { const b = await backend.getImage(cKey(), id); res(b ? 'data:image/jpeg;base64,' + b : null); } catch { res(null); } }));
+  imgCache.set(id, pr); pr.then(v => { if (v) imgCache.set(id, v); else imgCache.delete(id); }); pumpImgs();
+  return pr;
+}
+async function shrink(file) {
+  if (file.size > 25e6) throw new Error('that picture is too big (max 25 MB)');
+  let bmp; try { bmp = await createImageBitmap(file); } catch {
+    bmp = await new Promise((ok, no) => { const u = URL.createObjectURL(file), im = new Image(); im.onload = () => { URL.revokeObjectURL(u); ok(im); }; im.onerror = () => { URL.revokeObjectURL(u); no(new Error('could not read that picture')); }; im.src = u; });
+  }
+  const W = bmp.width || bmp.naturalWidth, H = bmp.height || bmp.naturalHeight; if (!W || !H) throw new Error('could not read that picture');
+  for (const [maxd, q] of [[1280, .82], [1280, .7], [1024, .7], [900, .6], [720, .55], [560, .5]]) {
+    const k = Math.min(1, maxd / Math.max(W, H)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(W * k)); c.height = Math.max(1, Math.round(H * k));
+    const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(bmp, 0, 0, c.width, c.height);
+    const url = c.toDataURL('image/jpeg', q), b64 = url.slice(url.indexOf(',') + 1);
+    if (b64.length <= 400000) return b64;
+  }
+  throw new Error('could not shrink that picture enough');
+}
+async function attachFiles(n, files, sid) {
+  if (!ctx.canEdit) return;
+  files = [...files].filter(f => /^image\//.test(f.type)); if (!files.length) return;
+  for (const f of files) {
+    let cur = byId(n.id), tgt = cur && findSub(cur.subs, sid); if (!tgt) return;
+    if (tgt.imgs.length >= 3) { toast('Up to 3 pictures per sub-idea'); return; }
+    try {
+      toast('Adding picture…');
+      const b64 = await shrink(f), r = await backend.addImage(ctx.editKey, b64);
+      imgCache.set(r.id, 'data:image/jpeg;base64,' + b64);
+      cur = byId(n.id); tgt = cur && findSub(cur.subs, sid); if (!tgt) return;
+      if (tgt.imgs.length >= 3) { toast('Up to 3 pictures per sub-idea'); return; }
+      tgt.imgs = [...tgt.imgs, r.id]; scheduleSave(); rerender(cur); toast('Picture added ✓');
+    } catch (err) { toast(/function|schema cache|does not exist|PGRST/i.test(err.message) ? 'Pictures aren’t set up on the server yet — run supabase-setup.sql' : 'Could not add picture: ' + err.message); return; }
+  }
+}
+function pickImages(n, sid) {
+  const inp = h('input', { type: 'file', accept: 'image/*', multiple: true }); inp.style.display = 'none'; document.body.append(inp);
+  inp.addEventListener('change', () => { attachFiles(n, inp.files, sid); inp.remove(); }); inp.addEventListener('cancel', () => inp.remove()); inp.click();
+}
+const lightbox = $('#lightbox');
+function openLightbox(src) { if (!src) return; lightbox.querySelector('img').src = src; lightbox.hidden = false; }
+function closeLightbox() { lightbox.hidden = true; lightbox.querySelector('img').removeAttribute('src'); }
+lightbox.addEventListener('click', closeLightbox);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !lightbox.hidden) { e.stopImmediatePropagation(); closeLightbox(); } }, true);
+let hoverNodeId = null, hoverSubId = null;
+board.addEventListener('pointerover', e => { const el = e.target.closest && e.target.closest('.node'), sb = e.target.closest && e.target.closest('li.sub'); hoverNodeId = el ? el.dataset.id : null; hoverSubId = sb ? sb.dataset.sid : null; });
+document.addEventListener('paste', e => {                            // paste a screenshot / copied picture onto an idea
+  if (!ctx.canEdit) return;
+  const files = [...((e.clipboardData && e.clipboardData.files) || [])].filter(f => /^image\//.test(f.type)); if (!files.length) return;
+  const el = e.target.closest && e.target.closest('.node'), sb = e.target.closest && e.target.closest('li.sub'), n = byId(el ? el.dataset.id : hoverNodeId); if (!n) return;
+  const sid = sb ? sb.dataset.sid : hoverSubId;
+  e.preventDefault(); if (!sid || !findSub(n.subs, sid)) { toast('Click into (or hover) a sub-idea first, then paste'); return; }
+  attachFiles(n, files, sid);
+});
+const hasFiles = e => e.dataTransfer && [...e.dataTransfer.types].includes('Files');
+let dropEl = null; const clearDrop = () => { if (dropEl) dropEl.classList.remove('dropping'); dropEl = null; };
+board.addEventListener('dragover', e => {
+  if (!hasFiles(e)) return; e.preventDefault();
+  const el = ctx.canEdit && e.target.closest ? e.target.closest('li.sub > .row') : null; if (el !== dropEl) { clearDrop(); dropEl = el; if (el) el.classList.add('dropping'); }
+});
+board.addEventListener('dragleave', e => { if (e.target === board) clearDrop(); });
+board.addEventListener('drop', e => {
+  if (!hasFiles(e)) return; e.preventDefault(); clearDrop();
+  if (!ctx.canEdit) { toast('Read-only: only editors can add pictures'); return; }
+  const el = e.target.closest && e.target.closest('.node'), sb = e.target.closest && e.target.closest('li.sub'), n = el && byId(el.dataset.id);
+  if (!n || !sb) { toast('Drop the picture onto a sub-idea'); return; }
+  attachFiles(n, e.dataTransfer.files, sb.dataset.sid);
+});
+
+/* ===================== select mode + selection bar ===================== */
+$('#btnSelect').onclick = () => {
+  selectMode = !selectMode;
+  $('#btnSelect').classList.toggle('on', selectMode); $('#btnSelect').setAttribute('aria-pressed', selectMode);
+  board.classList.toggle('selecting', selectMode);
+  toast(selectMode ? 'Select mode: tap ideas or drag a box to select, then drag to move them together' : 'Select mode off');
+};
+$('#selClear').onclick = clearSel;
+$('#selDelete').onclick = deleteSelected;
+
+/* ===================== themes ===================== */
+/* To add a theme: add a  :root[data-theme="yourid"] { … }  block in the CSS and one line here. */
+const THEMES = [
+  { id: 'aero',      name: 'Aero bubbles', sw: ['#68cdfc', '#bdf3c6'] },
+  { id: 'midnight',  name: 'Black & grey', sw: ['#07080b', '#5b6270'] },
+  { id: 'nostalgia', name: 'Nostalgia',    sw: ['#f3dfb4', '#d9622b'] },
+  { id: 'synthwave', name: 'Synthwave',    sw: ['#2a0a52', '#ff3fd0'] },
+  { id: 'terminal',  name: 'Terminal',     sw: ['#010503', '#31ff7a'] },
+  { id: 'sakura',    name: 'Sakura',       sw: ['#ffd9e8', '#ff6aa6'] }
+];
+const THEME_KEY = 'ideaflow.theme', themeMenu = $('#themeMenu');       // theme is a per-person choice: it is not synced to collaborators
+function applyTheme(id, save = true) {
+  if (!THEMES.some(t => t.id === id)) id = 'aero';
+  document.documentElement.setAttribute('data-theme', id);
+  if (save) { try { localStorage.setItem(THEME_KEY, id); } catch {} }
+  themeMenu.querySelectorAll('.themeopt').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === id));
+}
+function closeThemeMenu() { themeMenu.hidden = true; $('#btnTheme').setAttribute('aria-expanded', 'false'); }
+for (const t of THEMES) {
+  const b = h('button', { class: 'themeopt', 'data-id': t.id, role: 'menuitemradio', 'aria-pressed': 'false' }, h('span', { class: 'swatch' }), h('span', { text: t.name }));
+  b.firstChild.style.background = `linear-gradient(135deg,${t.sw[0]} 40%,${t.sw[1]})`;
+  b.addEventListener('click', () => { applyTheme(t.id); closeThemeMenu(); });
+  themeMenu.append(b);
+}
+$('#btnTheme').onclick = e => {
+  e.stopPropagation(); const open = themeMenu.hidden; themeMenu.hidden = !open; $('#btnTheme').setAttribute('aria-expanded', open);
+};
+document.addEventListener('pointerdown', e => { if (!themeMenu.hidden && !e.target.closest('#themeMenu,#btnTheme')) closeThemeMenu(); });
+let savedTheme = 'aero'; try { savedTheme = localStorage.getItem(THEME_KEY) || 'aero'; } catch {}
+applyTheme(savedTheme, false);
+
+/* ===================== boot ===================== */
+(async function boot() {
+  applyView(); loadPreview();
+  const rem = localStorage.getItem(REM_KEY);
+  if (rem) { $('#editKeyIn').value = rem; $('#remember').checked = true; }
+  /* restore the tabs that were open on this device (only if "remember" was ticked) */
+  let restored = false;
+  if (LS.get(REMTABS_ON, '') === '1') {
+    let saved = null; try { saved = JSON.parse(LS.get(REMTABS, '')); } catch {}
+    const list = (saved && Array.isArray(saved.list) ? saved.list : []).filter(x => x && ((EDIT_RE.test(x.m) && /^[\w-]{1,40}$/.test(x.w || 'main')) || SHARE_RE.test(x.s))).slice(0, 12);
+    const mk = x => x.m ? { master: x.m, wf: x.w || 'main' } : { share: x.s };
+    tabs = list.map(x => { const sp = mk(x); return { tid: specId(sp), master: sp.master || null, wf: sp.master ? sp.wf : null, share: sp.master ? null : sp.share, name: String(x.n || '').slice(0, 80) }; });
+    renderTabs();
+    const order = [...tabs].sort((a, b) => (b.tid === (saved && saved.active)) - (a.tid === (saved && saved.active)));
+    for (const t of order) { try { if (await openSpec(specOf(t))) { restored = true; break; } } catch {} }
+    if (!restored) { tabs = []; activeTid = null; renderTabs(); }
+  }
+  const share = new URLSearchParams(location.search).get('share');
+  if (share) {
+    setTab('view'); $('#shareKeyIn').value = normKey(share);
+    const ok = await loginShare(share);   // on failure the modal stays open with an error message
+    if (ok) return;
+  }
+  if (!restored) openModal(keyModal);
+})();
+addEventListener('resize', () => drawEdgesSoon());
+})();
+</script>
+</body>
+</html>
